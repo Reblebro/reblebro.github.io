@@ -218,15 +218,25 @@ for project in projects:
             "softwareVersion": software["version"], "publisher": {"@id": base + "#organization"},
             "sameAs": [project["source"]],
         }
+    intro = project.get("page_intro", project["summary"])
+    sections = ""
+    if blocks := project.get("page_sections"):
+        sections = '\n  <div class="essays">\n' + "\n".join(
+            f'    <section><h2>{escape(block["title"])}</h2><p>{escape(block["text"])}</p></section>'
+            for block in blocks
+        ) + "\n  </div>"
+    notice = development_notice
+    if page_notice := project.get("page_notice"):
+        notice = f'<p class="development-notice"><strong>{escape(page_notice)}</strong></p>'
     render(route, f"{name} | {project.get('search_title', project['field'])} | Omnivareth",
-           project["summary"], f"""
+           intro, f"""
   <a class="back-link" href="{path("technology/")}"><span aria-hidden="true">←</span> All technology projects</a>
-  {masthead(project["field"], name, project["summary"])}
+  {masthead(project["field"], name, intro)}{sections}
   <section class="prose">
     <h2>Development status</h2>
     <p class="status-label">{escape(project["status"])}</p>
     <p>{escape(project["detail"])}</p>{release_info}
-    {development_notice}
+    {notice}
     {links}
   </section>
 """, active="technology/", schema=app_schema)

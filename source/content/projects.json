@@ -5,8 +5,20 @@
     "field": "Autonomous intelligence",
     "status": "Research initiative",
     "summary": "Research into independent intelligence and autonomous software development.",
-    "detail": "Naroth investigates how an intelligence system could carry a software change from requirements through implementation and verification. The research focuses on preserving decisions across work sessions and producing reviewable evidence for humans. Naroth has no public release.",
-    "search_title": "Autonomous AI & Software Development Research"
+    "detail": "Local prototypes test evidence retrieval and bounded software repair. End-to-end autonomous engineering remains a research goal.",
+    "search_title": "Autonomous AI & Software Development Research",
+    "page_intro": "A local intelligence core designed to build software and improve its own engineering process, one verified change at a time.",
+    "page_sections": [
+      {
+        "title": "Continuity through Waypoint",
+        "text": "Waypoint is designed to tie engineering decisions to source, tests, and outcomes. Checkpoints carry that evidence forward so the next session can resume the investigation."
+      },
+      {
+        "title": "Recursive engineering",
+        "text": "The goal is a closed loop: diagnose, implement, verify, and use the result to guide the next iteration. People set the mandate and decide what ships."
+      }
+    ],
+    "page_notice": "No production release."
   },
   {
     "slug": "voramnia",
