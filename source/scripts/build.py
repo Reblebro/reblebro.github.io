@@ -176,7 +176,7 @@ render("", "About & Contact | Omnivareth", "Meet Omnivareth, its founder Richard
   <div class="essays">
     <section><h2>Our purpose</h2><p>{escape(founder_intro)} Our long-term ambition is to build technology we can understand, maintain and adapt.</p><a class="text-link" href="{path("technology/")}">Explore our technology <span aria-hidden="true">↗</span></a></section>
     <section><h2>{escape(site["founder"])}</h2><p class="status-label">Founder &amp; CEO</p><p>{escape(site["founder"])} uses the online alias {escape(site["founder_alias"])}. Learn more about the organization and its engineering direction.</p><a class="text-link" href="{path("about/")}">Founder and company <span aria-hidden="true">↗</span></a></section>
-    <section><h2>Get in touch</h2><p>Contact us about technical collaboration, public projects or reproducible engineering findings.</p><p><a class="contact-address" href="mailto:{email}">{email}</a></p><a class="text-link" href="{path("contact/")}">More contact information <span aria-hidden="true">↗</span></a></section>
+    <section><h2>Get in touch</h2><p>Contact us about technical collaboration, public projects or reproducible engineering findings.</p><p><a class="contact-address" href="mailto:{email}">{email}</a></p><a class="text-link" href="{path("contact/")}">Contact and support <span aria-hidden="true">↗</span></a></section>
     <section><h2>{escape(site["principle"])}</h2><p>We welcome focused collaboration and share findings where the work benefits both sides.</p><a class="text-link" href="{path("collaboration/")}">Collaborate with Omnivareth <span aria-hidden="true">↗</span></a></section>
   </div>
   <div class="actions">{button("Return to homepage", home_url, "button primary")}</div>
