@@ -143,6 +143,15 @@ nav [aria-current]::after {
   font-size: clamp(2.8rem, 7.4vw, 5.5rem); letter-spacing: -.072em;
   margin: .6rem 0 1rem; text-wrap: pretty;
 }
+.page-intro .page-tagline {
+  color: var(--accent);
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  font-weight: 680;
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  margin-block: -.35rem 1.05rem;
+}
 .page-intro + .portfolio { margin-top: 0; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; margin-top: 1.5rem; }
 .back-link + .page-intro { padding-top: 2.15rem; }

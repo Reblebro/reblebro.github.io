@@ -69,10 +69,11 @@ def navigation(active):
     return "\n".join(links)
 
 
-def masthead(label, title, lead):
+def masthead(label, title, lead, *, tagline=None):
+    statement = f'\n    <p class="page-tagline">{escape(tagline)}</p>' if tagline else ""
     return f"""<header class="page-intro">
     <p class="eyebrow">{escape(label)}</p>
-    <h1>{escape(title)}</h1>
+    <h1>{escape(title)}</h1>{statement}
     <p class="lede">{escape(lead)}</p>
   </header>"""
 
@@ -231,7 +232,7 @@ for project in projects:
     render(route, f"{name} | {project.get('search_title', project['field'])} | Omnivareth",
            intro, f"""
   <a class="back-link" href="{path("technology/")}"><span aria-hidden="true">←</span> All technology projects</a>
-  {masthead(project["field"], name, intro)}{sections}
+  {masthead(project.get("page_eyebrow", project["field"]), name, intro, tagline=project.get("page_tagline"))}{sections}
   <section class="prose">
     <h2>Development status</h2>
     <p class="status-label">{escape(project["status"])}</p>
