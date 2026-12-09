@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "naroth",
+    "name": "Naroth",
+    "field": "Autonomous intelligence",
+    "status": "Research initiative",
+    "summary": "Research into independent intelligence and autonomous software development.",
+    "detail": "Naroth investigates how an intelligence system could carry a software change from requirements through implementation and verification. The research focuses on preserving decisions across work sessions and producing reviewable evidence for humans. Naroth has no public release.",
+    "search_title": "Autonomous AI & Software Development Research"
+  },
+  {
+    "slug": "voramnia",
+    "name": "Voramnia",
+    "field": "Operating systems",
+    "status": "Public development checkpoint",
+    "summary": "An experimental x86-64 operating system under active development.",
+    "detail": "Voramnia explores independent control of the operating system stack. Current development prioritizes a working x86-64 laptop environment, before any mobile expansion. The public repository is a development checkpoint; a complete bootable public release is not yet approved.",
+    "source": "https://github.com/Reblebro/Voramnia",
+    "search_title": "Experimental x86-64 Operating System"
+  },
+  {
+    "slug": "aether",
+    "name": "Aether",
+    "field": "Web software",
+    "status": "Public preview",
+    "summary": "A lightweight web browser with Linux and Windows preview builds.",
+    "detail": "Aether’s v0.3.14-preview.1 ships 64-bit Linux and Windows packages. The Linux preview adds opt-in update checks and a confirmation step before restarting into a staged update. The Windows preview installer is unsigned and its update support is still in development.",
+    "source": "https://github.com/Reblebro/Aether",
+    "release": "https://github.com/Reblebro/Aether/releases/tag/v0.3.14-preview.1",
+    "software": {
+      "version": "0.3.14-preview.1",
+      "platforms": "Linux, Windows",
+      "category": "BrowserApplication"
+    },
+    "search_title": "Lightweight Web Browser for Linux & Windows",
+    "release_info": {
+      "date": "2026-12-01",
+      "packages": "64-bit Linux executable and unsigned Windows installer. SHA256SUMS.txt is provided.",
+      "note": "This is an opt-in preview, not a verified replacement for another browser. Windows automatic installation and rollback are incomplete; live sign-in and ChatGPT image upload remain unverified."
+    }
+  },
+  {
+    "slug": "nexio",
+    "name": "Nexio",
+    "field": "Compatibility and emulation",
+    "status": "Public placeholder",
+    "summary": "Android application emulation with an emphasis on efficiency.",
+    "detail": "Nexio explores efficient Android application emulation. Its public repository is currently empty. Compatibility results, supported hosts and downloadable builds remain to be published.",
+    "source": "https://github.com/Reblebro/Nexio",
+    "search_title": "Android App Emulation Research"
+  },
+  {
+    "slug": "parallax",
+    "name": "Parallax",
+    "field": "Mobile intelligence",
+    "status": "Public prototype",
+    "summary": "An experimental mobile web app for interacting with a paired host.",
+    "detail": "Parallax is an experimental progressive web app for a paired local host, with telemetry, chat, read-only development observations and reviewed update staging. The public source documents version 0.8.0. It is not a native iOS app, and a live installation or active node connection has not been verified.",
+    "source": "https://github.com/Reblebro/Parallax",
+    "search_title": "Mobile Host Companion Web App"
+  },
+  {
+    "slug": "moros",
+    "name": "Moros",
+    "field": "Software access",
+    "status": "Public placeholder",
+    "summary": "A launcher concept for finding and opening software in one place.",
+    "detail": "Moros explores how one interface could organize and launch applications. Its public repository is currently empty. Supported platforms and a public installer remain to be published.",
+    "source": "https://github.com/Reblebro/Moros",
+    "search_title": "Application Launcher Concept"
+  },
+  {
+    "slug": "scale",
+    "name": "!Scale",
+    "field": "Game development",
+    "status": "Public builds",
+    "summary": "A single-player exploration and building game with scale-changing mechanics.",
+    "detail": "!Scale combines changes in player scale with exploration, mining and building. The Ascension v0.8.25 release offers early Windows and Linux builds with vertical aiming and gyro input updates. Gyro validation on a physical controller is still pending. The public source is MIT-licensed.",
+    "source": "https://github.com/Reblebro/-Scale",
+    "release": "https://github.com/Reblebro/-Scale/releases/tag/v0.8.25",
+    "software": {
+      "version": "0.8.25",
+      "platforms": "Windows, Linux",
+      "category": "GameApplication"
+    },
+    "search_title": "Scale-Changing Exploration & Building Game",
+    "release_info": {
+      "date": "2026-12-02",
+      "packages": "64-bit Linux and Windows ZIP packages, Windows Continuum recovery ZIP and SHA256SUMS.txt.",
+      "note": "Hosted package acceptance and migration tests passed. Physical controller gyro behavior and the inherited legacy horror scenario are not fully verified."
+    }
+  },
+  {
+    "slug": "veykreth",
+    "name": "Veykreth",
+    "field": "Developer tools",
+    "status": "Public alpha source",
+    "summary": "A lightweight framework for inspecting and modifying application state in real time.",
+    "detail": "Veykreth provides explicitly registered state inspection, validated editing, value freezing, bounded undo and an audit history. Its public alpha includes a demonstration workbench and a mobile web prototype. Native iOS installation and signing remain unverified. It does not attach to other applications or provide arbitrary process memory access.",
+    "source": "https://github.com/Reblebro/Veykreth",
+    "search_title": "Runtime State Inspection Framework"
+  }
+]

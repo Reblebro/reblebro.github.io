@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-12-09",
+    "id": "beacon-public-portfolio",
+    "title": "Omnivareth updates its public technology portfolio",
+    "body": "The public technology directory now includes Veykreth, an alpha runtime inspection framework, and refreshed development status for Voramnia, Parallax, Nexio and Moros. Voramnia prioritizes the x86-64 laptop environment; Parallax remains a mobile web prototype, and Nexio and Moros have public placeholder repositories. The portfolio distinguishes available software, development checkpoints and research from future releases."
+  },
+  {
+    "date": "2026-12-05",
+    "id": "beacon-homepage",
+    "title": "Omnivareth establishes its main homepage",
+    "body": "The full company homepage now lives at the root website address. The original company page has become an About and Contact hub, with existing technology and research addresses preserved. The migration passed automated build and live HTTPS validation.",
+    "source": "https://github.com/Reblebro/omnivareth/pull/3"
+  },
+  {
+    "date": "2026-12-05",
+    "id": "beacon-release-information",
+    "title": "Public release information and deployment checks improved",
+    "body": "Aether and !Scale now display verified release dates, package formats, checksum availability and known limitations. Automated validation checks the generated pages and their publicly deployed HTTPS versions.",
+    "source": "https://github.com/Reblebro/omnivareth/pull/2"
+  },
+  {
+    "date": "2026-12-05",
+    "id": "beacon-search-discovery",
+    "title": "Search discovery and website directory improved",
+    "body": "Descriptive page titles, a human-readable directory and XML sitemap coverage make the public technology portfolio easier to discover. Automated checks verify page metadata and internal links. Search engine indexing and ranking remain controlled by the search providers.",
+    "source": "https://github.com/Reblebro/omnivareth/pull/1"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Project Beacon opens Omnivareth’s public site",
+    "body": "Project Beacon brings together Omnivareth’s technology portfolio, research directions and collaboration information. The project directory identifies repositories and releases that are publicly available.",
+    "id": "beacon-launch"
+  }
+]

@@ -1,0 +1,70 @@
+/* Direct XML presentation only. RSS content and identifiers stay intact. */
+@namespace atom url("http://www.w3.org/2005/Atom");
+rss {
+  display: block;
+  min-height: 100vh;
+  color-scheme: dark;
+  background: #0b0a11;
+  color: #f2eef8;
+  font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+rss channel {
+  display: block;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  overflow-wrap: anywhere;
+}
+rss channel::before {
+  content: "OMNIVARETH · RSS";
+  display: block;
+  color: #efd4a4;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: 1rem;
+}
+channel > title {
+  display: block;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  margin-bottom: .75rem;
+}
+channel > description, item > description {
+  display: block;
+  color: #cec8d8;
+  margin: .5rem 0;
+}
+channel > link, channel > language, item > guid, item > link { display: none; }
+channel > atom|link {
+  display: block;
+  color: #dfc7ff;
+  margin: 1rem 0 2rem;
+  font-size: .85rem;
+  user-select: text;
+}
+channel > atom|link::before {
+  content: "Copy into your RSS reader to subscribe:";
+  display: block;
+  color: #aaa3b7;
+}
+channel > atom|link::after { content: attr(href); }
+channel > item {
+  display: block;
+  border-top: 1px solid #322b3e;
+  padding: 1.25rem 0;
+}
+item > title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+item > pubDate {
+  display: block;
+  color: #efd4a4;
+  font-size: .8rem;
+  margin-top: .6rem;
+}

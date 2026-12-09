@@ -1,6 +1,54 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://reblebro.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/omnivareth/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/naroth/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/voramnia/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/aether/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/nexio/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/parallax/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/moros/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/scale/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/technology/veykreth/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/research/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/development/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/collaboration/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/contact/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/subscribe/</loc>
+  </url>
+  <url>
+    <loc>https://reblebro.github.io/sitemap/</loc>
   </url>
 </urlset>

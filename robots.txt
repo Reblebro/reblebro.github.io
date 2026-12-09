@@ -2,4 +2,3 @@ User-agent: *
 Disallow:
 
 Sitemap: https://reblebro.github.io/sitemap.xml
-Sitemap: https://reblebro.github.io/omnivareth/sitemap.xml
