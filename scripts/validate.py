@@ -8,6 +8,9 @@ from hashlib import sha256
 from datetime import date
 import json
 import re
+import plistlib
+import struct
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = "https://reblebro.github.io/"
@@ -88,4 +91,30 @@ for item, update in zip(items, ordered):
     require(item.findtext("pubDate") == date.fromisoformat(update["date"]).strftime("%a, %d %b %Y 00:00:00 GMT"), "RSS date mismatch: " + expected)
 proof = site["google_verification"]
 require(sha256((ROOT / proof["filename"]).read_bytes()).hexdigest() == proof["sha256"], "Google ownership proof changed")
+# A bad build or mismatched manifest must not be promoted behind the portrait.
+egg_root = ROOT / "downloads/allworks"
+release = json.loads((egg_root / "latest.json").read_text(encoding="utf-8"))
+require(re.fullmatch(r"\d+(?:\.\d+){1,2}", release["version"]), "Allworks version is invalid")
+require(re.fullmatch(r"[1-9]\d*", release["build"]), "Allworks build is invalid")
+require(release["status"] == "unsigned", "Allworks artifact metadata must say unsigned")
+require(sha256((egg_root / "latest.ipa").read_bytes()).hexdigest() == release["sha256"], "Allworks download checksum mismatch")
+with ZipFile(egg_root / "latest.ipa") as ipa:
+    prefix = "Payload/Emberreach.app/"
+    names = ipa.namelist()
+    require(ipa.testzip() is None and len(names) == len(set(names)), "Invalid Allworks IPA ZIP")
+    require(all(name == "Payload/" or name.startswith(prefix) and ".." not in name.split("/")
+                and not any(c in name for c in ("embedded.mobileprovision", "_CodeSignature/", "PlugIns/"))
+                for name in names), "Unexpected contents in unsigned Allworks IPA")
+    info = plistlib.loads(ipa.read(prefix + "Info.plist"))
+    require(info["CFBundleIdentifier"] == "com.omnivareth.emberreach" and info["DTPlatformName"] == "iphoneos",
+            "Allworks IPA is not the Emberreach iPhone app")
+    require(info["CFBundleVersion"] == release["build"] and info["CFBundleShortVersionString"] == release["version"],
+            "Allworks portrait version does not match the download")
+    magic, arch, _, kind = struct.unpack("<IIII", ipa.read(prefix + "Emberreach")[:16])
+    require((magic, arch, kind) == (0xFEEDFACF, 0x0100000C, 2), "Allworks IPA is not a device arm64 binary")
+home_body = (ROOT / "index.html").read_text(encoding="utf-8")
+require(home_body.count('id="allworks-egg"') == 1 and home_body.index('id="allworks-egg"') > home_body.index("<footer"),
+        "Put one Allworks portrait in the home footer")
+require(f'download="Omnivareth-Allworks-{release["version"]}-b{release["build"]}-unsigned.ipa"' in home_body,
+        "Allworks download filename must match the manifest")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")

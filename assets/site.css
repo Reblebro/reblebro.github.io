@@ -251,3 +251,21 @@ time { color: var(--gold); font-size: .85rem; }
 .communications .contact-address { display: inline-block; margin-bottom: .65rem; }
 .communications .issue-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .4rem 1.4rem; list-style: none; padding: 0; margin: .9rem 0; }
 .communications section { scroll-margin-top: 1.5rem; }
+
+/* A small portrait with a full-sized, labelled touch target. */
+.footer-links:has(.allworks-egg) { align-items: center; flex-wrap: wrap; column-gap: 1.1rem; }
+.allworks-egg {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border-radius: 50%; text-decoration: none;
+}
+.allworks-portrait {
+  display: block; position: relative; width: 34px; height: 34px; overflow: hidden;
+  border: 1px solid #66557d; border-radius: 50%; background: #1e1729;
+  box-shadow: 0 0 9px #a986e333;
+}
+.allworks-portrait img {
+  position: absolute; width: 134px; height: auto; max-width: none; left: -42px; top: -2px;
+}
+.allworks-egg:hover .allworks-portrait, .allworks-egg:focus-visible .allworks-portrait {
+  border-color: var(--gold);
+}

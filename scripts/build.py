@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build canonical root pages using the original reviewed Beacon renderer."""
 from pathlib import Path
+from html import escape
 from tempfile import TemporaryDirectory
 from shutil import copytree, copy2
 from subprocess import run
@@ -58,6 +59,15 @@ with TemporaryDirectory(prefix="beacon-") as tmp:
     public = [next(row for row in rows if 'technology/' + p["slug"] + '/' in row) for p in PROJECTS if p.get("source")]
     portfolio = '<ul class="portfolio">' + "\n".join(public) + '</ul>'
     home = re.sub(r'<ul class="portfolio">.*?</ul>', lambda _: portfolio, home, count=1, flags=re.S)
+    release = json.loads((ROOT / "downloads/allworks/latest.json").read_text(encoding="utf-8"))
+    assert home.count("<!-- ALLWORKS_EGG -->") == 1
+    label = escape(f'Download {release["name"]} {release["version"]} preview (unsigned IPA; signing required)', quote=True)
+    name = escape(f'Omnivareth-Allworks-{release["version"]}-b{release["build"]}-unsigned.ipa', quote=True)
+    egg = (f'<a id="allworks-egg" class="allworks-egg" href="/downloads/allworks/latest.ipa?build={escape(release["build"], quote=True)}" '
+           f'download="{name}" aria-label="{label}" title="{label}">'
+           '<span class="allworks-portrait"><img src="/assets/john-portrait.webp" width="34" height="34" '
+           'loading="lazy" decoding="async" alt=""></span></a>')
+    home = home.replace("<!-- ALLWORKS_EGG -->", egg)
     write("index.html", transform(home))
     founder = re.search(r'<section id="founder">.*?</section>', read("about/index.html"), re.S).group()
     about = re.sub(r"<section><h2>Richard LaVelle</h2>.*?</section>", lambda _: founder, read("index.html"), count=1, flags=re.S)
