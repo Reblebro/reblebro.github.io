@@ -4,43 +4,64 @@
   <channel>
     <title>Omnivareth development updates</title>
     <link>https://reblebro.github.io/development/</link>
-    <description>Public engineering milestones and development updates from Omnivareth.</description>
+    <description>Public releases, previews, and project milestones from Omnivareth.</description>
     <language>en</language>
     <atom:link href="https://reblebro.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Omnivareth updates its public technology portfolio</title>
-      <link>https://reblebro.github.io/development/#beacon-public-portfolio</link>
-      <guid isPermaLink="true">https://reblebro.github.io/development/#beacon-public-portfolio</guid>
-      <description>The public technology directory now includes Veykreth, an alpha runtime inspection framework, and refreshed development status for Voramnia, Parallax, Nexio and Moros. Voramnia prioritizes the x86-64 laptop environment; Parallax remains a mobile web prototype, and Nexio and Moros have public placeholder repositories. The portfolio distinguishes available software, development checkpoints and research from future releases.</description>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <title>Veykreth: Mobile workbench v0.4</title>
+      <category>Veykreth</category>
+      <link>https://reblebro.github.io/development/#veykreth-0-4</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#veykreth-0-4</guid>
+      <description>The browser demo can restore its last session and undo edits one field at a time. The alpha source is public; there is no iPhone installer.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Omnivareth establishes its main homepage</title>
-      <link>https://reblebro.github.io/development/#beacon-homepage</link>
-      <guid isPermaLink="true">https://reblebro.github.io/development/#beacon-homepage</guid>
-      <description>The full company homepage now lives at the root website address. The original company page has become an About and Contact hub, with existing technology and research addresses preserved. The migration passed automated build and live HTTPS validation.</description>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Public release information and deployment checks improved</title>
-      <link>https://reblebro.github.io/development/#beacon-release-information</link>
-      <guid isPermaLink="true">https://reblebro.github.io/development/#beacon-release-information</guid>
-      <description>Aether and !Scale now display verified release dates, package formats, checksum availability and known limitations. Automated validation checks the generated pages and their publicly deployed HTTPS versions.</description>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Search discovery and website directory improved</title>
-      <link>https://reblebro.github.io/development/#beacon-search-discovery</link>
-      <guid isPermaLink="true">https://reblebro.github.io/development/#beacon-search-discovery</guid>
-      <description>Descriptive page titles, a human-readable directory and XML sitemap coverage make the public technology portfolio easier to discover. Automated checks verify page metadata and internal links. Search engine indexing and ranking remain controlled by the search providers.</description>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Project Beacon opens Omnivareth’s public site</title>
+      <title>Omnivareth website: Omnivareth’s public site opens</title>
+      <category>Omnivareth website</category>
       <link>https://reblebro.github.io/development/#beacon-launch</link>
       <guid isPermaLink="true">https://reblebro.github.io/development/#beacon-launch</guid>
-      <description>Project Beacon brings together Omnivareth’s technology portfolio, research directions and collaboration information. The project directory identifies repositories and releases that are publicly available.</description>
+      <description>The technology directory brings together project pages, available builds, and research.</description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>!Scale: v0.8.25 improves aiming and gyro controls</title>
+      <category>!Scale</category>
+      <link>https://reblebro.github.io/development/#scale-0-8-25</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#scale-0-8-25</guid>
+      <description>Ascension improves vertical aiming and gyro input in the Windows and Linux builds. Physical controller gyro is still unverified.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Voramnia: First public x86-64 checkpoint</title>
+      <category>Voramnia</category>
+      <link>https://reblebro.github.io/development/#voramnia-x86-64-checkpoint</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#voramnia-x86-64-checkpoint</guid>
+      <description>Voramnia’s initial operating system source is public. It isn’t a complete bootable build and has no public installer.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Parallax: v0.8.0 companion prototype goes public</title>
+      <category>Parallax</category>
+      <link>https://reblebro.github.io/development/#parallax-0-8</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#parallax-0-8</guid>
+      <description>The browser-based prototype is designed to show a paired computer’s status and let you chat with it. It is not a native iOS app.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Aether: v0.3.14 preview adds opt-in update checks</title>
+      <category>Aether</category>
+      <link>https://reblebro.github.io/development/#aether-0-3-14-preview</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#aether-0-3-14-preview</guid>
+      <description>Linux users can check for updates in the browser and choose when to restart. Windows has a preview build, but its installer is unsigned and it cannot install updates automatically yet.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>!Scale: v0.7.20 adds background updates</title>
+      <category>!Scale</category>
+      <link>https://reblebro.github.io/development/#scale-0-7-20</link>
+      <guid isPermaLink="true">https://reblebro.github.io/development/#scale-0-7-20</guid>
+      <description>The Windows and Linux builds can stage stable updates while you play and apply them on the next launch.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

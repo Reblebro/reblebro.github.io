@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0a11">
   <title>Development | Omnivareth</title>
-  <meta name="description" content="Public engineering updates and milestones from Omnivareth.">
+  <meta name="description" content="See public software releases, previews, and milestones by Omnivareth project.">
   <link rel="canonical" href="https://reblebro.github.io/development/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Omnivareth">
   <meta property="og:title" content="Development | Omnivareth">
-  <meta property="og:description" content="Public engineering updates and milestones from Omnivareth.">
+  <meta property="og:description" content="See public software releases, previews, and milestones by Omnivareth project.">
   <meta property="og:url" content="https://reblebro.github.io/development/">
   <meta property="og:image" content="https://reblebro.github.io/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Omnivareth mark">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Development | Omnivareth">
-  <meta name="twitter:description" content="Public engineering updates and milestones from Omnivareth.">
+  <meta name="twitter:description" content="See public software releases, previews, and milestones by Omnivareth project.">
   <meta name="twitter:image" content="https://reblebro.github.io/assets/share.png">
   <meta name="twitter:image:alt" content="Omnivareth mark">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
@@ -43,36 +43,71 @@
   <main id="content" tabindex="-1" class="shell">
 
   <header class="page-intro">
-    <p class="eyebrow">Engineering updates</p>
+    <p class="eyebrow">Project changelog</p>
     <h1>Development</h1>
-    <p class="lede">Public milestones, project releases and changes that collaborators can follow.</p>
+    <p class="lede">Public releases, previews, and project milestones.</p>
   </header>
-  <p><a class="text-link" href="/subscribe/">Subscribe via RSS <span aria-hidden="true">↗</span></a> · Follow development updates in your preferred feed reader.</p>
-  <div class="updates"><section class="update daily-log" id="day-2026-12-09" data-log-date="2026-12-09" aria-labelledby="date-2026-12-09">
-      <h2 id="date-2026-12-09"><time datetime="2026-12-09">9 December 2026</time></h2>
-      <div class="daily-entries"><article class="daily-entry" id="beacon-public-portfolio">
-          <h3>Omnivareth updates its public technology portfolio</h3><p>The public technology directory now includes Veykreth, an alpha runtime inspection framework, and refreshed development status for Voramnia, Parallax, Nexio and Moros. Voramnia prioritizes the x86-64 laptop environment; Parallax remains a mobile web prototype, and Nexio and Moros have public placeholder repositories. The portfolio distinguishes available software, development checkpoints and research from future releases.</p>
-          <p><a class="text-link permalink" href="#beacon-public-portfolio" aria-label="Permalink to Omnivareth updates its public technology portfolio">Permalink</a></p>
+  <div class="changelog">
+    <nav class="changelog-nav" aria-label="Jump to a project">
+      <a href="#project-scale">!Scale</a><a href="#project-aether">Aether</a><a href="#project-veykreth">Veykreth</a><a href="#project-parallax">Parallax</a><a href="#project-voramnia">Voramnia</a><a href="#project-beacon">Omnivareth website</a>
+    </nav>
+    <section class="changelog-group" id="project-scale" data-changelog-project="scale" aria-labelledby="project-scale-heading">
+      <h2 id="project-scale-heading">!Scale</h2>
+      <div><article class="changelog-entry" id="scale-0-8-25" data-update-kind="release">
+          <p class="changelog-meta"><a href="#scale-0-8-25" aria-label="Permalink to v0.8.25 improves aiming and gyro controls"><time datetime="2026-12-02">2 Dec 2026</time></a><span>Release</span></p>
+          <h3>v0.8.25 improves aiming and gyro controls</h3>
+          <p class="changelog-summary">Ascension improves vertical aiming and gyro input in the Windows and Linux builds. Physical controller gyro is still unverified.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/-Scale/releases/tag/v0.8.25">Download v0.8.25 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="changelog-entry" id="scale-0-7-20" data-update-kind="release">
+          <p class="changelog-meta"><a href="#scale-0-7-20" aria-label="Permalink to v0.7.20 adds background updates"><time datetime="2026-11-29">29 Nov 2026</time></a><span>Release</span></p>
+          <h3>v0.7.20 adds background updates</h3>
+          <p class="changelog-summary">The Windows and Linux builds can stage stable updates while you play and apply them on the next launch.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/-Scale/releases/tag/v0.7.20">Read the v0.7.20 release notes <span aria-hidden="true">↗</span></a>
         </article></div>
-    </section><section class="update daily-log" id="day-2026-12-05" data-log-date="2026-12-05" aria-labelledby="date-2026-12-05">
-      <h2 id="date-2026-12-05"><time datetime="2026-12-05">5 December 2026</time></h2>
-      <div class="daily-entries"><article class="daily-entry" id="beacon-homepage">
-          <h3>Omnivareth establishes its main homepage</h3><p>The full company homepage now lives at the root website address. The original company page has become an About and Contact hub, with existing technology and research addresses preserved. The migration passed automated build and live HTTPS validation.</p><p><a class="text-link" href="https://github.com/Reblebro/omnivareth/pull/3">Engineering evidence <span aria-hidden="true">↗</span></a></p>
-          <p><a class="text-link permalink" href="#beacon-homepage" aria-label="Permalink to Omnivareth establishes its main homepage">Permalink</a></p>
-        </article><article class="daily-entry" id="beacon-release-information">
-          <h3>Public release information and deployment checks improved</h3><p>Aether and !Scale now display verified release dates, package formats, checksum availability and known limitations. Automated validation checks the generated pages and their publicly deployed HTTPS versions.</p><p><a class="text-link" href="https://github.com/Reblebro/omnivareth/pull/2">Engineering evidence <span aria-hidden="true">↗</span></a></p>
-          <p><a class="text-link permalink" href="#beacon-release-information" aria-label="Permalink to Public release information and deployment checks improved">Permalink</a></p>
-        </article><article class="daily-entry" id="beacon-search-discovery">
-          <h3>Search discovery and website directory improved</h3><p>Descriptive page titles, a human-readable directory and XML sitemap coverage make the public technology portfolio easier to discover. Automated checks verify page metadata and internal links. Search engine indexing and ranking remain controlled by the search providers.</p><p><a class="text-link" href="https://github.com/Reblebro/omnivareth/pull/1">Engineering evidence <span aria-hidden="true">↗</span></a></p>
-          <p><a class="text-link permalink" href="#beacon-search-discovery" aria-label="Permalink to Search discovery and website directory improved">Permalink</a></p>
+    </section><section class="changelog-group" id="project-aether" data-changelog-project="aether" aria-labelledby="project-aether-heading">
+      <h2 id="project-aether-heading">Aether</h2>
+      <div><article class="changelog-entry" id="aether-0-3-14-preview" data-update-kind="preview">
+          <p class="changelog-meta"><a href="#aether-0-3-14-preview" aria-label="Permalink to v0.3.14 preview adds opt-in update checks"><time datetime="2026-12-01">1 Dec 2026</time></a><span>Preview</span></p>
+          <h3>v0.3.14 preview adds opt-in update checks</h3>
+          <p class="changelog-summary">Linux users can check for updates in the browser and choose when to restart. Windows has a preview build, but its installer is unsigned and it cannot install updates automatically yet.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/Aether/releases/tag/v0.3.14-preview.1">Get the preview <span aria-hidden="true">↗</span></a>
         </article></div>
-    </section><section class="update daily-log" id="day-2026-12-04" data-log-date="2026-12-04" aria-labelledby="date-2026-12-04">
-      <h2 id="date-2026-12-04"><time datetime="2026-12-04">4 December 2026</time></h2>
-      <div class="daily-entries"><article class="daily-entry" id="beacon-launch">
-          <h3>Project Beacon opens Omnivareth’s public site</h3><p>Project Beacon brings together Omnivareth’s technology portfolio, research directions and collaboration information. The project directory identifies repositories and releases that are publicly available.</p>
-          <p><a class="text-link permalink" href="#beacon-launch" aria-label="Permalink to Project Beacon opens Omnivareth’s public site">Permalink</a></p>
+    </section><section class="changelog-group" id="project-veykreth" data-changelog-project="veykreth" aria-labelledby="project-veykreth-heading">
+      <h2 id="project-veykreth-heading">Veykreth</h2>
+      <div><article class="changelog-entry" id="veykreth-0-4" data-update-kind="source">
+          <p class="changelog-meta"><a href="#veykreth-0-4" aria-label="Permalink to Mobile workbench v0.4"><time datetime="2026-12-08">8 Dec 2026</time></a><span>Source milestone</span></p>
+          <h3>Mobile workbench v0.4</h3>
+          <p class="changelog-summary">The browser demo can restore its last session and undo edits one field at a time. The alpha source is public; there is no iPhone installer.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/Veykreth/blob/7a56bcfca0d096f0ac5db28ec20b58f4694ddc8b/README.md#mobile-workbench-v04">Read the workbench notes <span aria-hidden="true">↗</span></a>
         </article></div>
-    </section></div>
+    </section><section class="changelog-group" id="project-parallax" data-changelog-project="parallax" aria-labelledby="project-parallax-heading">
+      <h2 id="project-parallax-heading">Parallax</h2>
+      <div><article class="changelog-entry" id="parallax-0-8" data-update-kind="source">
+          <p class="changelog-meta"><a href="#parallax-0-8" aria-label="Permalink to v0.8.0 companion prototype goes public"><time datetime="2026-12-01">1 Dec 2026</time></a><span>Source milestone</span></p>
+          <h3>v0.8.0 companion prototype goes public</h3>
+          <p class="changelog-summary">The browser-based prototype is designed to show a paired computer’s status and let you chat with it. It is not a native iOS app.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/Parallax/blob/8d570694514db04de631c80dde29126c4fa7d54e/README.md">View the prototype notes <span aria-hidden="true">↗</span></a>
+        </article></div>
+    </section><section class="changelog-group" id="project-voramnia" data-changelog-project="voramnia" aria-labelledby="project-voramnia-heading">
+      <h2 id="project-voramnia-heading">Voramnia</h2>
+      <div><article class="changelog-entry" id="voramnia-x86-64-checkpoint" data-update-kind="source">
+          <p class="changelog-meta"><a href="#voramnia-x86-64-checkpoint" aria-label="Permalink to First public x86-64 checkpoint"><time datetime="2026-12-01">1 Dec 2026</time></a><span>Source milestone</span></p>
+          <h3>First public x86-64 checkpoint</h3>
+          <p class="changelog-summary">Voramnia’s initial operating system source is public. It isn’t a complete bootable build and has no public installer.</p>
+          <a class="text-link changelog-action" href="https://github.com/Reblebro/Voramnia">View the source <span aria-hidden="true">↗</span></a>
+        </article></div>
+    </section><section class="changelog-group" id="project-beacon" data-changelog-project="beacon" aria-labelledby="project-beacon-heading">
+      <h2 id="project-beacon-heading">Omnivareth website</h2>
+      <div><article class="changelog-entry" id="beacon-launch" data-update-kind="site">
+          <span class="changelog-alias" id="beacon-public-portfolio"></span><span class="changelog-alias" id="beacon-homepage"></span><span class="changelog-alias" id="beacon-release-information"></span><span class="changelog-alias" id="beacon-search-discovery"></span><span class="changelog-alias" id="day-2026-12-09"></span><span class="changelog-alias" id="day-2026-12-05"></span><span class="changelog-alias" id="day-2026-12-04"></span><p class="changelog-meta"><a href="#beacon-launch" aria-label="Permalink to Omnivareth’s public site opens"><time datetime="2026-12-04">4 Dec 2026</time></a><span>Site launch</span></p>
+          <h3>Omnivareth’s public site opens</h3>
+          <p class="changelog-summary">The technology directory brings together project pages, available builds, and research.</p>
+          <a class="text-link changelog-action" href="https://reblebro.github.io/">Visit the public site <span aria-hidden="true">↗</span></a>
+        </article></div>
+    </section>
+    <p class="changelog-links"><a href="/technology/">All projects</a><a href="/subscribe/">Subscribe via RSS</a></p>
+  </div>
 
   </main>
   <footer class="site-footer">

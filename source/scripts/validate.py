@@ -39,10 +39,12 @@ class Page(HTMLParser):
         self.metadata = {}
         self.canonicals = []
         self.feeds = []
-        self.log_days = []
-        self.log_entries = {}
-        self.current_log_day = None
-        self.log_dates = []
+        self.changelog_groups = {}
+        self.changelog_entries = {}
+        self.current_project = self.current_entry = None
+        self.jump_links = []
+        self.in_project_nav = False
+        self.id_counts = {}
         self.schemas = []
         self.title = ""
         self.in_title = self.in_main = self.in_json = False
@@ -55,17 +57,22 @@ class Page(HTMLParser):
         attributes = dict(attrs)
         if identifier := attributes.get("id"):
             self.ids.add(identifier)
-        if tag == "section" and "data-log-date" in attributes:
-            require(self.current_log_day is None, "Nested daily logs")
-            self.current_log_day = attributes["data-log-date"]
-            self.log_days.append(self.current_log_day)
-            require(attributes.get("id") == "day-" + self.current_log_day, "Invalid daily log anchor")
-        if tag == "article" and "daily-entry" in attributes.get("class", "").split():
+            self.id_counts[identifier] = self.id_counts.get(identifier, 0) + 1
+        if tag == "nav" and attributes.get("aria-label") == "Jump to a project":
+            self.in_project_nav = True
+        if tag == "section" and (project := attributes.get("data-changelog-project")):
+            require(self.current_project is None and project not in self.changelog_groups, "Nested or duplicate project history")
+            self.current_project = project
+            self.changelog_groups[project] = []
+            require(attributes.get("id") == "project-" + project, "Invalid project history anchor")
+        if tag == "article" and "changelog-entry" in attributes.get("class", "").split():
             identifier = attributes.get("id")
-            require(self.current_log_day is not None and identifier and identifier not in self.log_entries, "Invalid daily entry")
-            self.log_entries[identifier] = self.current_log_day
-        if tag == "time" and self.current_log_day is not None:
-            self.log_dates.append((self.current_log_day, attributes.get("datetime")))
+            require(self.current_project and not self.current_entry and identifier and identifier not in self.changelog_entries, "Invalid project update")
+            self.current_entry = identifier
+            self.changelog_groups[self.current_project].append(identifier)
+            self.changelog_entries[identifier] = {"kind": attributes.get("data-update-kind"), "dates": [], "links": []}
+        if tag == "time" and self.current_entry is not None:
+            self.changelog_entries[self.current_entry]["dates"].append(attributes.get("datetime"))
         if tag == "main":
             self.in_main = True
             self.main_count += 1
@@ -76,7 +83,12 @@ class Page(HTMLParser):
         if tag == "script" and attributes.get("type") == "application/ld+json":
             self.in_json = True
         if tag == "a" and "href" in attributes:
-            self.links.append(attributes["href"])
+            href = attributes["href"]
+            self.links.append(href)
+            if self.in_project_nav:
+                self.jump_links.append(href)
+            if self.current_entry:
+                self.changelog_entries[self.current_entry]["links"].append(href)
         if tag == "img":
             require("alt" in attributes, "Image needs an alt attribute")
             self.assets.append(attributes["src"])
@@ -91,8 +103,12 @@ class Page(HTMLParser):
             self.metadata[key.lower()] = attributes.get("content", "")
 
     def handle_endtag(self, tag):
-        if tag == "section" and self.current_log_day is not None:
-            self.current_log_day = None
+        if tag == "nav":
+            self.in_project_nav = False
+        if tag == "article":
+            self.current_entry = None
+        if tag == "section":
+            self.current_project = None
         if tag == "main":
             self.in_main = False
         if tag == "title":
@@ -238,18 +254,27 @@ def audit(live=False, *, external=False):
     update_page = pages[urljoin(base, "development/")]
     updates = load_json("updates.json")
     update_ids = [item["id"] for item in updates]
-    require(len(set(update_ids)) == len(update_ids), "Duplicate development update IDs")
-    require(all(re.fullmatch(r"[a-z0-9-]+", identifier) for identifier in update_ids), "Invalid development update ID")
-    require(set(update_ids) <= update_page.ids, "Development update anchors missing")
-    expected_days = sorted({item["date"] for item in updates}, reverse=True)
-    require(update_page.log_days == expected_days, "Expected exactly one daily log per date, newest first")
-    require(update_page.log_dates == [(day, day) for day in expected_days], "Expected exactly one visible date per daily log")
-    require(update_page.log_entries == {item["id"]: item["date"] for item in updates}, "Daily log entry grouping mismatch")
-    require(all("#" + identifier in update_page.links for identifier in update_ids), "Missing individual update permalinks")
+    aliases = [alias for item in updates for alias in item.get("aliases", [])]
+    identifiers = update_ids + aliases
+    require(len(set(identifiers)) == len(identifiers) and all(re.fullmatch(r"[a-z0-9-]+", identifier) for identifier in identifiers), "Invalid or duplicate update anchors")
+    require(all(update_page.id_counts.get(identifier) == 1 for identifier in identifiers), "Missing or duplicate public update fragments")
+    project_names = {project["slug"]: project["name"] for project in projects}
+    project_names["beacon"] = site["name"] + " website"
+    ordered = sorted(updates, key=lambda item: (item["date"], item["id"]), reverse=True)
+    expected_groups = {}
+    for item in ordered:
+        require(item["project"] in project_names, "Unknown changelog project")
+        require(item["kind"] in {"release", "preview", "source", "site"}, "Unknown changelog entry type")
+        expected_groups.setdefault(item["project"], []).append(item["id"])
+    require(update_page.changelog_groups == expected_groups, "Project groups must contain only their updates, newest first, with no empty sections")
+    require(update_page.jump_links == ["#project-" + slug for slug in update_page.changelog_groups], "Project navigation does not match its visible groups")
+    require(set(update_page.changelog_entries) == set(update_ids), "Unexpected changelog posts")
     for item in updates:
-        require(item["title"] in update_page.main_text and item["body"] in update_page.main_text, "Missing development update content")
-        if source := item.get("source"):
-            require(urlsplit(source).scheme == "https" and source in update_page.links, "Missing HTTPS engineering evidence")
+        identifier = item["id"]
+        entry = update_page.changelog_entries[identifier]
+        require(item["title"] in update_page.main_text and item["body"] in update_page.main_text and item["link_text"] in update_page.main_text, f"Missing changelog text: {identifier}")
+        require(entry["dates"] == [item["date"]] and entry["kind"] == item["kind"], f"Incorrect date or type: {identifier}")
+        require(urlsplit(item["source"]).scheme == "https" and entry["links"] == ["#" + identifier, item["source"]], f"Missing public reference or permalink: {identifier}")
     feed_url = urljoin(base, "feed.xml")
     journal_url = urljoin(base, "development/")
     require([urljoin(journal_url, link) for link in update_page.feeds] == [feed_url], "RSS autodiscovery missing")
@@ -271,11 +296,12 @@ def audit(live=False, *, external=False):
     self_link = channel.find("{http://www.w3.org/2005/Atom}link")
     require(self_link is not None and self_link.get("href") == feed_url and self_link.get("rel") == "self", "RSS self link mismatch")
     items = channel.findall("item")
-    ordered = sorted(updates, key=lambda item: item["date"], reverse=True)
     require(len(items) == len(ordered), "RSS entry count mismatch")
     for entry, update in zip(items, ordered):
         permalink = journal_url + "#" + update["id"]
-        require(entry.findtext("title") == update["title"] and entry.findtext("description") == update["body"], "RSS content differs from public journal")
+        name = project_names[update["project"]]
+        require(entry.findtext("title") == f"{name}: {update['title']}" and entry.findtext("description") == update["body"], "RSS content differs from public changelog")
+        require(entry.findtext("category") == name, "RSS project category mismatch")
         require(entry.findtext("link") == permalink and entry.findtext("guid") == permalink, "RSS permalink mismatch")
         require(entry.findtext("pubDate") == datetime.fromisoformat(update["date"]).strftime("%a, %d %b %Y 00:00:00 GMT"), "RSS date mismatch")
     directory = pages[urljoin(base, "sitemap/")]

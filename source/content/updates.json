@@ -1,35 +1,73 @@
 [
   {
-    "date": "2026-12-09",
-    "id": "beacon-public-portfolio",
-    "title": "Omnivareth updates its public technology portfolio",
-    "body": "The public technology directory now includes Veykreth, an alpha runtime inspection framework, and refreshed development status for Voramnia, Parallax, Nexio and Moros. Voramnia prioritizes the x86-64 laptop environment; Parallax remains a mobile web prototype, and Nexio and Moros have public placeholder repositories. The portfolio distinguishes available software, development checkpoints and research from future releases."
+    "project": "veykreth",
+    "kind": "source",
+    "date": "2026-12-08",
+    "id": "veykreth-0-4",
+    "title": "Mobile workbench v0.4",
+    "body": "The browser demo can restore its last session and undo edits one field at a time. The alpha source is public; there is no iPhone installer.",
+    "source": "https://github.com/Reblebro/Veykreth/blob/7a56bcfca0d096f0ac5db28ec20b58f4694ddc8b/README.md#mobile-workbench-v04",
+    "link_text": "Read the workbench notes"
   },
   {
-    "date": "2026-12-05",
-    "id": "beacon-homepage",
-    "title": "Omnivareth establishes its main homepage",
-    "body": "The full company homepage now lives at the root website address. The original company page has become an About and Contact hub, with existing technology and research addresses preserved. The migration passed automated build and live HTTPS validation.",
-    "source": "https://github.com/Reblebro/omnivareth/pull/3"
-  },
-  {
-    "date": "2026-12-05",
-    "id": "beacon-release-information",
-    "title": "Public release information and deployment checks improved",
-    "body": "Aether and !Scale now display verified release dates, package formats, checksum availability and known limitations. Automated validation checks the generated pages and their publicly deployed HTTPS versions.",
-    "source": "https://github.com/Reblebro/omnivareth/pull/2"
-  },
-  {
-    "date": "2026-12-05",
-    "id": "beacon-search-discovery",
-    "title": "Search discovery and website directory improved",
-    "body": "Descriptive page titles, a human-readable directory and XML sitemap coverage make the public technology portfolio easier to discover. Automated checks verify page metadata and internal links. Search engine indexing and ranking remain controlled by the search providers.",
-    "source": "https://github.com/Reblebro/omnivareth/pull/1"
-  },
-  {
+    "project": "beacon",
+    "kind": "site",
     "date": "2026-12-04",
-    "title": "Project Beacon opens Omnivareth’s public site",
-    "body": "Project Beacon brings together Omnivareth’s technology portfolio, research directions and collaboration information. The project directory identifies repositories and releases that are publicly available.",
-    "id": "beacon-launch"
+    "id": "beacon-launch",
+    "aliases": ["beacon-public-portfolio", "beacon-homepage", "beacon-release-information", "beacon-search-discovery", "day-2026-12-09", "day-2026-12-05", "day-2026-12-04"],
+    "title": "Omnivareth’s public site opens",
+    "body": "The technology directory brings together project pages, available builds, and research.",
+    "source": "https://reblebro.github.io/",
+    "link_text": "Visit the public site"
+  },
+  {
+    "project": "scale",
+    "kind": "release",
+    "date": "2026-12-02",
+    "id": "scale-0-8-25",
+    "title": "v0.8.25 improves aiming and gyro controls",
+    "body": "Ascension improves vertical aiming and gyro input in the Windows and Linux builds. Physical controller gyro is still unverified.",
+    "source": "https://github.com/Reblebro/-Scale/releases/tag/v0.8.25",
+    "link_text": "Download v0.8.25"
+  },
+  {
+    "project": "aether",
+    "kind": "preview",
+    "date": "2026-12-01",
+    "id": "aether-0-3-14-preview",
+    "title": "v0.3.14 preview adds opt-in update checks",
+    "body": "Linux users can check for updates in the browser and choose when to restart. Windows has a preview build, but its installer is unsigned and it cannot install updates automatically yet.",
+    "source": "https://github.com/Reblebro/Aether/releases/tag/v0.3.14-preview.1",
+    "link_text": "Get the preview"
+  },
+  {
+    "project": "voramnia",
+    "kind": "source",
+    "date": "2026-12-01",
+    "id": "voramnia-x86-64-checkpoint",
+    "title": "First public x86-64 checkpoint",
+    "body": "Voramnia’s initial operating system source is public. It isn’t a complete bootable build and has no public installer.",
+    "source": "https://github.com/Reblebro/Voramnia",
+    "link_text": "View the source"
+  },
+  {
+    "project": "parallax",
+    "kind": "source",
+    "date": "2026-12-01",
+    "id": "parallax-0-8",
+    "title": "v0.8.0 companion prototype goes public",
+    "body": "The browser-based prototype is designed to show a paired computer’s status and let you chat with it. It is not a native iOS app.",
+    "source": "https://github.com/Reblebro/Parallax/blob/8d570694514db04de631c80dde29126c4fa7d54e/README.md",
+    "link_text": "View the prototype notes"
+  },
+  {
+    "project": "scale",
+    "kind": "release",
+    "date": "2026-11-29",
+    "id": "scale-0-7-20",
+    "title": "v0.7.20 adds background updates",
+    "body": "The Windows and Linux builds can stage stable updates while you play and apply them on the next launch.",
+    "source": "https://github.com/Reblebro/-Scale/releases/tag/v0.7.20",
+    "link_text": "Read the v0.7.20 release notes"
   }
 ]

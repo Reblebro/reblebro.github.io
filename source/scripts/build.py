@@ -2,7 +2,6 @@
 """Render the public Omnivareth site using only the Python standard library."""
 from datetime import date
 from html import escape
-from itertools import groupby
 from pathlib import Path
 from shutil import copytree
 from urllib.parse import urlsplit
@@ -252,29 +251,57 @@ render("research/", "Research | Omnivareth", "Research directions at Omnivareth 
   </div>
 """)
 
-entries = []
-ordered_updates = sorted(updates, key=lambda item: item["date"], reverse=True)
-for day, group in groupby(ordered_updates, key=lambda item: item["date"]):
-    published = date.fromisoformat(day)
-    display_date = f"{published.day} {published.strftime('%B %Y')}"
-    daily_entries = []
-    for update in group:
-        identifier = escape(update["id"])
-        evidence = ""
-        if source := update.get("source"):
-            evidence = f'<p><a class="text-link" href="{escape(source)}">Engineering evidence <span aria-hidden="true">↗</span></a></p>'
-        daily_entries.append(f"""<article class="daily-entry" id="{identifier}">
-          <h3>{escape(update['title'])}</h3><p>{escape(update['body'])}</p>{evidence}
-          <p><a class="text-link permalink" href="#{identifier}" aria-label="Permalink to {escape(update['title'])}">Permalink</a></p>
-        </article>""")
-    entries.append(f"""<section class="update daily-log" id="day-{day}" data-log-date="{day}" aria-labelledby="date-{day}">
-      <h2 id="date-{day}"><time datetime="{day}">{display_date}</time></h2>
-      <div class="daily-entries">{''.join(daily_entries)}</div>
+ordered_updates = sorted(updates, key=lambda item: (item["date"], item["id"]), reverse=True)
+project_names = {project["slug"]: project["name"] for project in projects}
+project_names["beacon"] = site["name"] + " website"
+kind_labels = {"release": "Release", "preview": "Preview", "source": "Source milestone", "site": "Site launch"}
+updates_by_project = {}
+for update in ordered_updates:
+    updates_by_project.setdefault(update["project"], []).append(update)
+
+
+def project_order(slug):
+    # Downloads up front, then source milestones, then archived website news.
+    entries = updates_by_project[slug]
+    rank = 2 if slug == "beacon" else 0 if any(row["kind"] in {"release", "preview"} for row in entries) else 1
+    return rank, -date.fromisoformat(entries[0]["date"]).toordinal(), project_names[slug].casefold()
+
+
+def render_update(update):
+    identifier = escape(update["id"])
+    title = escape(update["title"])
+    day = date.fromisoformat(update["date"])
+    date_text = f"{day.day} {day.strftime('%b %Y')}"
+    aliases = "".join(f'<span class="changelog-alias" id="{escape(alias)}"></span>' for alias in update.get("aliases", []))
+    return f"""<article class="changelog-entry" id="{identifier}" data-update-kind="{escape(update['kind'])}">
+          {aliases}<p class="changelog-meta"><a href="#{identifier}" aria-label="Permalink to {title}"><time datetime="{day}">{date_text}</time></a><span>{kind_labels[update['kind']]}</span></p>
+          <h3>{title}</h3>
+          <p class="changelog-summary">{escape(update['body'])}</p>
+          <a class="text-link changelog-action" href="{escape(update['source'])}">{escape(update['link_text'])} <span aria-hidden="true">↗</span></a>
+        </article>"""
+
+
+changelog_sections = []
+project_jump_links = []
+for slug in sorted(updates_by_project, key=project_order):
+    project = escape(project_names[slug])
+    section_id = "project-" + escape(slug)
+    project_jump_links.append(f'<a href="#{section_id}">{project}</a>')
+    rows = "\n        ".join(render_update(update) for update in updates_by_project[slug])
+    changelog_sections.append(f"""<section class="changelog-group" id="{section_id}" data-changelog-project="{escape(slug)}" aria-labelledby="{section_id}-heading">
+      <h2 id="{section_id}-heading">{project}</h2>
+      <div>{rows}</div>
     </section>""")
-render("development/", "Development | Omnivareth", "Public engineering updates and milestones from Omnivareth.", f"""
-  {masthead("Engineering updates", "Development", "Public milestones, project releases and changes that collaborators can follow.")}
-  <p><a class="text-link" href="{path("subscribe/")}">Subscribe via RSS <span aria-hidden="true">↗</span></a> · Follow development updates in your preferred feed reader.</p>
-  <div class="updates">{''.join(entries)}</div>
+
+render("development/", "Development | Omnivareth", "See public software releases, previews, and milestones by Omnivareth project.", f"""
+  {masthead("Project changelog", "Development", "Public releases, previews, and project milestones.")}
+  <div class="changelog">
+    <nav class="changelog-nav" aria-label="Jump to a project">
+      {''.join(project_jump_links)}
+    </nav>
+    {''.join(changelog_sections)}
+    <p class="changelog-links"><a href="{path("technology/")}">All projects</a><a href="{path("subscribe/")}">Subscribe via RSS</a></p>
+  </div>
 """)
 
 render("collaboration/", "Collaboration | Omnivareth", "Collaborate with Omnivareth on compatibility testing, reproducible defect reports, software engineering and technical improvements.", f"""
@@ -356,17 +383,19 @@ feed_lines = [
     '  <channel>',
     '    <title>Omnivareth development updates</title>',
     f'    <link>{escape(base + "development/")}</link>',
-    '    <description>Public engineering milestones and development updates from Omnivareth.</description>',
+    '    <description>Public releases, previews, and project milestones from Omnivareth.</description>',
     '    <language>en</language>',
     f'    <atom:link href="{escape(base + "feed.xml")}" rel="self" type="application/rss+xml"/>',
 ]
-for update in sorted(updates, key=lambda item: item["date"], reverse=True):
+for update in ordered_updates:
     permalink = escape(base + "development/#" + update["id"])
-    # Journal dates have day precision; RSS represents that day at midnight UTC.
+    project = escape(project_names[update["project"]])
+    # Changelog dates have day precision; RSS represents that day at midnight UTC.
     published = date.fromisoformat(update["date"]).strftime("%a, %d %b %Y 00:00:00 GMT")
     feed_lines.extend([
         '    <item>',
-        f'      <title>{escape(update["title"])}</title>',
+        f'      <title>{project}: {escape(update["title"])}</title>',
+        f'      <category>{project}</category>',
         f'      <link>{permalink}</link>',
         f'      <guid isPermaLink="true">{permalink}</guid>',
         f'      <description>{escape(update["body"])}</description>',

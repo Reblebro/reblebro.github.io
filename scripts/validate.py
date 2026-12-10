@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 from hashlib import sha256
+from datetime import date
 import json
 import re
 
@@ -73,11 +74,18 @@ for p in projects:
 feed = ET.parse(ROOT / "feed.xml").getroot().find("channel")
 require(feed.findtext("link") == HOST+"development/", "RSS channel URL mismatch")
 items = feed.findall("item")
-ordered = sorted(updates, key=lambda item: item["date"], reverse=True)
+ordered = sorted(updates, key=lambda item: (item["date"], item["id"]), reverse=True)
+names = {p["slug"]: p["name"] for p in projects} | {"beacon": site["name"] + " website"}
+journal = pages[HOST + "development/"]
+require({a for a in journal.ids if a.startswith("project-") and not a.endswith("-heading")} == {"project-" + u["project"] for u in updates}, "Development project groups differ from public updates")
+require(all(alias in journal.ids for u in updates for alias in u.get("aliases", [])), "Missing historical development anchors")
 require(len(items) == len(ordered), "RSS entry count mismatch")
 for item, update in zip(items, ordered):
     expected = HOST + "development/#" + update["id"]
-    require(item.findtext("link") == expected and item.findtext("guid") == expected and update["id"] in pages[HOST+"development/"].ids and item.findtext("title") == update["title"] and item.findtext("description") == update["body"], "RSS mismatch: " + expected)
+    name = names[update["project"]]
+    require(item.findtext("link") == expected and item.findtext("guid") == expected and update["id"] in journal.ids, "RSS permalink mismatch: " + expected)
+    require(item.findtext("category") == name and item.findtext("title") == f"{name}: {update['title']}" and item.findtext("description") == update["body"], "RSS content mismatch: " + expected)
+    require(item.findtext("pubDate") == date.fromisoformat(update["date"]).strftime("%a, %d %b %Y 00:00:00 GMT"), "RSS date mismatch: " + expected)
 proof = site["google_verification"]
 require(sha256((ROOT / proof["filename"]).read_bytes()).hexdigest() == proof["sha256"], "Google ownership proof changed")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")
