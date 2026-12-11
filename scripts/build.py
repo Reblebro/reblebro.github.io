@@ -61,8 +61,10 @@ with TemporaryDirectory(prefix="beacon-") as tmp:
     home = re.sub(r'<ul class="portfolio">.*?</ul>', lambda _: portfolio, home, count=1, flags=re.S)
     release = json.loads((ROOT / "downloads/allworks/latest.json").read_text(encoding="utf-8"))
     assert home.count("<!-- ALLWORKS_EGG -->") == 1
-    label = escape(f'Download {release["name"]} {release["version"]} preview (unsigned IPA; signing required)', quote=True)
-    name = escape(f'Omnivareth-Allworks-{release["version"]}-b{release["build"]}-unsigned.ipa', quote=True)
+    installed = release.get("installed_name", release["name"])
+    legacy = f"; installs as {installed}" if installed != release["name"] else ""
+    label = escape(f'Download {release["name"]} {release["version"]} preview (unsigned IPA; signing required{legacy})', quote=True)
+    name = escape(f'{release["name"]}-{release["version"]}-b{release["build"]}-unsigned.ipa', quote=True)
     egg = (f'<a id="allworks-egg" class="allworks-egg" href="/downloads/allworks/latest.ipa?build={escape(release["build"], quote=True)}" '
            f'download="{name}" aria-label="{label}" title="{label}">'
            '<span class="allworks-portrait"><img src="/assets/john-portrait.webp" width="34" height="34" '

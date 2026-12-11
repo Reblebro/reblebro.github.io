@@ -108,6 +108,8 @@ with ZipFile(egg_root / "latest.ipa") as ipa:
     info = plistlib.loads(ipa.read(prefix + "Info.plist"))
     require(info["CFBundleIdentifier"] == "com.omnivareth.emberreach" and info["DTPlatformName"] == "iphoneos",
             "Allworks IPA is not the Emberreach iPhone app")
+    require(release.get("installed_name", release["name"]) == info.get("CFBundleDisplayName", info["CFBundleName"]),
+            "OmniWorks display name does not match the archived build")
     require(info["CFBundleVersion"] == release["build"] and info["CFBundleShortVersionString"] == release["version"],
             "Allworks portrait version does not match the download")
     magic, arch, _, kind = struct.unpack("<IIII", ipa.read(prefix + "Emberreach")[:16])
@@ -115,6 +117,6 @@ with ZipFile(egg_root / "latest.ipa") as ipa:
 home_body = (ROOT / "index.html").read_text(encoding="utf-8")
 require(home_body.count('id="allworks-egg"') == 1 and home_body.index('id="allworks-egg"') > home_body.index("<footer"),
         "Put one Allworks portrait in the home footer")
-require(f'download="Omnivareth-Allworks-{release["version"]}-b{release["build"]}-unsigned.ipa"' in home_body,
+require(f'download="{release["name"]}-{release["version"]}-b{release["build"]}-unsigned.ipa"' in home_body,
         "Allworks download filename must match the manifest")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")

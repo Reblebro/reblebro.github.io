@@ -1,7 +1,8 @@
 {
-  "name": "Omnivareth: Allworks",
+  "name": "OmniWorks",
   "version": "0.57",
   "build": "58",
   "status": "unsigned",
-  "sha256": "475f5b67cdaf81787328e5e0d7ec7007e7d3b919b0a3bf206d0186e9eb677308"
+  "sha256": "475f5b67cdaf81787328e5e0d7ec7007e7d3b919b0a3bf206d0186e9eb677308",
+  "installed_name": "Emberreach"
 }
