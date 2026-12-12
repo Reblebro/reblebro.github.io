@@ -64,7 +64,8 @@ with TemporaryDirectory(prefix="beacon-") as tmp:
     installed = release.get("installed_name", release["name"])
     legacy = f"; installs as {installed}" if installed != release["name"] else ""
     label = escape(f'Download {release["name"]} {release["version"]} preview (unsigned IPA; signing required{legacy})', quote=True)
-    name = escape(f'{release["name"]}-{release["version"]}-b{release["build"]}-unsigned.ipa', quote=True)
+    download_version = release["version"].replace(".", "")
+    name = escape(f'{release["name"]}-v{download_version}.ipa', quote=True)
     egg = (f'<a id="allworks-egg" class="allworks-egg" href="/downloads/allworks/latest.ipa?build={escape(release["build"], quote=True)}" '
            f'download="{name}" aria-label="{label}" title="{label}">'
            '<span class="allworks-portrait"><img src="/assets/john-portrait.webp" width="34" height="34" '

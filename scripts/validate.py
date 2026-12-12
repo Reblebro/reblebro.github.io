@@ -117,6 +117,7 @@ with ZipFile(egg_root / "latest.ipa") as ipa:
 home_body = (ROOT / "index.html").read_text(encoding="utf-8")
 require(home_body.count('id="allworks-egg"') == 1 and home_body.index('id="allworks-egg"') > home_body.index("<footer"),
         "Put one Allworks portrait in the home footer")
-require(f'download="{release["name"]}-{release["version"]}-b{release["build"]}-unsigned.ipa"' in home_body,
+download_version = release["version"].replace(".", "")
+require(f'download="{release["name"]}-v{download_version}.ipa"' in home_body,
         "Allworks download filename must match the manifest")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")
