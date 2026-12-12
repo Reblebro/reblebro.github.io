@@ -1,12 +1,12 @@
 {
   "name": "OmniWorks",
-  "version": "1.06",
-  "build": "111",
+  "version": "1.07",
+  "build": "112",
   "status": "unsigned",
-  "sha256": "af76fb24b01397aac06d28ba69c56b87a62702be27e47017e0fccea658c17f20",
+  "sha256": "bd21fa2eb142964e7f9da30a5fa1858062f29cf627ce3db9777d9f708119f290",
   "android": {
-    "build": 111,
-    "sha256": "e0c267c67089c9eef7265174a52955374d0224352c6eb3d58246854d7bed2db2",
+    "build": 112,
+    "sha256": "5451d5d4e4d116f346911e5b9c0c0a12b296cd0b4e863f244d734784158e3925",
     "signer_sha256": "cc516fef0220536c7659d2f4cc798fc87ca698970ce3482011336e3af6d2cc5e"
   }
 }
