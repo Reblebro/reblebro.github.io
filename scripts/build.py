@@ -63,14 +63,22 @@ with TemporaryDirectory(prefix="beacon-") as tmp:
     assert home.count("<!-- ALLWORKS_EGG -->") == 1
     installed = release.get("installed_name", release["name"])
     legacy = f"; installs as {installed}" if installed != release["name"] else ""
-    label = escape(f'Download {release["name"]} {release["version"]} preview (unsigned IPA; signing required{legacy})', quote=True)
+    build = escape(str(release["build"]), quote=True)
     download_version = release["version"].replace(".", "")
-    name = escape(f'{release["name"]}-v{download_version}.ipa', quote=True)
-    egg = (f'<a id="allworks-egg" class="allworks-egg" href="/downloads/allworks/latest.ipa?build={escape(release["build"], quote=True)}" '
-           f'download="{name}" aria-label="{label}" title="{label}">'
+    name = escape(f'{release["name"]}-v{download_version}', quote=True)
+    version = escape(release["version"])
+    ipa = (f'<a href="/downloads/allworks/latest.ipa?build={build}" download="{name}.ipa">'
+           f'<span>iPhone · IPA</span><small>Requires signing{escape(legacy)}</small></a>')
+    apk = (f'<a href="/downloads/allworks/latest.apk?build={build}" download="{name}.apk">'
+           '<span>Android · APK</span><small>Install or update</small></a>' if release.get("android") else "")
+    egg = ('<details class="allworks-downloads"><summary id="allworks-egg" class="allworks-egg" '
+           'aria-label="Ask John for OmniWorks downloads" title="OmniWorks downloads">'
            '<span class="allworks-portrait"><img src="/assets/john-portrait.webp" width="34" height="34" '
-           'loading="lazy" decoding="async" alt=""></span></a>')
+           'loading="lazy" decoding="async" alt=""></span></summary>'
+           f'<div class="allworks-bubble" role="group" aria-label="OmniWorks downloads"><strong>OmniWorks {version}</strong>'
+           f'<p>What are you playing on?</p><div class="allworks-platforms">{ipa}{apk}</div></div></details>')
     home = home.replace("<!-- ALLWORKS_EGG -->", egg)
+    home = home.replace("</head>", '<link rel="stylesheet" href="/assets/omni-downloads.css"></head>', 1)
     write("index.html", transform(home))
     founder = re.search(r'<section id="founder">.*?</section>', read("about/index.html"), re.S).group()
     about = re.sub(r"<section><h2>Richard LaVelle</h2>.*?</section>", lambda _: founder, read("index.html"), count=1, flags=re.S)

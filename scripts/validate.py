@@ -120,4 +120,16 @@ require(home_body.count('id="allworks-egg"') == 1 and home_body.index('id="allwo
 download_version = release["version"].replace(".", "")
 require(f'download="{release["name"]}-v{download_version}.ipa"' in home_body,
         "Allworks download filename must match the manifest")
+if "android" in release:
+    android = release["android"]
+    require(str(android["build"]) == release["build"], "Android and iOS builds are out of sync")
+    require(re.fullmatch(r"[0-9a-f]{64}", android["signer_sha256"]), "Missing Android signing fingerprint")
+    require(sha256((egg_root / "latest.apk").read_bytes()).hexdigest() == android["sha256"], "Android checksum mismatch")
+    with ZipFile(egg_root / "latest.apk") as apk:
+        require(apk.testzip() is None and apk.read("classes.dex").startswith(b"dex\n"), "Invalid OmniWorks APK")
+        require(json.loads(apk.read("assets/game/release.json")) == {"version": release["version"], "build": int(release["build"])},
+            "Android game build does not match website metadata")
+    require(f'download="{release["name"]}-v{download_version}.apk"' in home_body, "APK filename must match the manifest")
+require('<details class="allworks-downloads">' in home_body and 'class="allworks-bubble"' in home_body,
+        "John opens a download chooser, not a direct download")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")
