@@ -14,18 +14,29 @@
   transform:translateY(-5px) rotate(45deg);
 }
 .allworks-bubble strong {font:700 .96rem system-ui}
-.allworks-bubble p {margin:.15rem 0 .6rem;font:400 .8rem system-ui;color:#ccbdda}
+.allworks-bubble p {margin:.2rem 0 0;font:400 .8rem system-ui;color:#ccbdda}
 .allworks-platforms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
-.allworks-platforms a {
+.allworks-bubble-head {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem;
+  align-items:center; margin-bottom:.4rem;
+}
+.allworks-bubble-head strong {overflow-wrap:anywhere}
+.allworks-platforms a,.allworks-web {
   display:grid;align-content:center;gap:2px;min-height:44px;padding:.25rem .42rem;
   border-radius:.5rem;border:1px solid #6e597a;text-decoration:none;background:#252335;
   color:#fff2dc;font:700 .75rem system-ui;
 }
-.allworks-platforms small {color:#c8bbd0;font:400 .67rem system-ui}
-.allworks-platforms a:hover,.allworks-platforms a:focus-visible {border-color:#edd0aa;background:#3b2d42}
+.allworks-platforms small,.allworks-web small {color:#c8bbd0;font:400 .67rem system-ui}
+.allworks-platforms a:hover,.allworks-platforms a:focus-visible,.allworks-web:hover,.allworks-web:focus-visible {border-color:#edd0aa;background:#3b2d42}
 .allworks-downloads[open] .allworks-portrait {border-color:#e6c48b}
 @media(max-width:490px) {
   .footer-links {position:relative}
   .allworks-downloads {position:static}
-  .allworks-bubble {right:0; bottom:calc(100% + .35rem)}
+  .allworks-bubble {right:0; bottom:calc(100% + .35rem); width:min(15.8rem,100%)}
+}
+
+.allworks-web {border-color:#708683;background:#222e3b;color:#edf8ee}
+.allworks-web small {color:#bfcec8}
+@media(max-width:295px) {
+  .allworks-bubble-head,.allworks-platforms {grid-template-columns:1fr}
 }

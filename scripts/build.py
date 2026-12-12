@@ -71,14 +71,17 @@ with TemporaryDirectory(prefix="beacon-") as tmp:
            f'<span>iPhone · IPA</span><small>Requires signing{escape(legacy)}</small></a>')
     apk = (f'<a href="/downloads/allworks/latest.apk?build={build}" download="{name}.apk">'
            '<span>Android · APK</span><small>Install or update</small></a>' if release.get("android") else "")
+    browser = ('<a class="allworks-web" href="https://emberreach-frostline.robedlute64.chatgpt.site" '
+               'target="_blank" rel="noopener noreferrer nofollow"><span>Play in browser</span><small>Private preview</small></a>')
     egg = ('<details class="allworks-downloads"><summary id="allworks-egg" class="allworks-egg" '
-           'aria-label="Ask John for OmniWorks downloads" title="OmniWorks downloads">'
+           'aria-label="Ask John how to play OmniWorks" title="Play OmniWorks">'
            '<span class="allworks-portrait"><img src="/assets/john-portrait.webp" width="34" height="34" '
            'loading="lazy" decoding="async" alt=""></span></summary>'
-           f'<div class="allworks-bubble" role="group" aria-label="OmniWorks downloads"><strong>OmniWorks {version}</strong>'
-           f'<p>What are you playing on?</p><div class="allworks-platforms">{ipa}{apk}</div></div></details>')
+           f'<div class="allworks-bubble" role="group" aria-label="OmniWorks play options">'
+           f'<div class="allworks-bubble-head"><div><strong>OmniWorks {version}</strong><p>Pick a platform.</p></div>{browser}</div>'
+           f'<div class="allworks-platforms">{ipa}{apk}</div></div></details>')
     home = home.replace("<!-- ALLWORKS_EGG -->", egg)
-    home = home.replace("</head>", '<link rel="stylesheet" href="/assets/omni-downloads.css"></head>', 1)
+    home = home.replace("</head>", '<link rel="stylesheet" href="/assets/omni-downloads.css?v=browser-1"></head>', 1)
     write("index.html", transform(home))
     founder = re.search(r'<section id="founder">.*?</section>', read("about/index.html"), re.S).group()
     about = re.sub(r"<section><h2>Richard LaVelle</h2>.*?</section>", lambda _: founder, read("index.html"), count=1, flags=re.S)

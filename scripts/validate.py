@@ -132,4 +132,9 @@ if "android" in release:
     require(f'download="{release["name"]}-v{download_version}.apk"' in home_body, "APK filename must match the manifest")
 require('<details class="allworks-downloads">' in home_body and 'class="allworks-bubble"' in home_body,
         "John opens a download chooser, not a direct download")
+bubble = re.search(r'<details class="allworks-downloads">(.+?)</details>', home_body, re.S)
+require(bubble and re.search(r'<a class="allworks-web" href="https://emberreach-frostline\.robedlute64\.chatgpt\.site" '
+                            r'target="_blank" rel="noopener noreferrer nofollow"><span>Play in browser</span>'
+                            r'<small>Private preview</small></a>', bubble.group(1)),
+        "Browser play must stay in the same chooser and identify its private preview")
 print(f"Validated {len(pages)} canonical pages, {len(projects)} projects and {len(items)} RSS entries.")
