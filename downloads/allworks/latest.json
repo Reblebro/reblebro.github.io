@@ -1,7 +1,7 @@
 {
   "name": "OmniWorks",
-  "version": "0.91",
-  "build": "96",
+  "version": "0.92",
+  "build": "97",
   "status": "unsigned",
-  "sha256": "0ddafd49ba19d6c9207dbe591f16d6af21b0f8fb47d0267b057a5ccc8ee06029"
+  "sha256": "0ec992dfdaf4ce34064d7a2f3fb4a8317fc4ed8e6fceb853890a7ccb0ab42102"
 }
