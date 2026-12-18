@@ -1,0 +1,15 @@
+.quiet-light-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  min-height:40px;
+  align-self:center;
+  color:#be9a7a;
+  border-radius:8px;
+  opacity:.78;
+  text-decoration:none;
+}
+.quiet-light-link:hover,.quiet-light-link:focus-visible { color:#f3c58f; opacity:1 }
+.quiet-light-link:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+@media (pointer:coarse) { .quiet-light-link { width:44px; min-height:44px } }
