@@ -24,6 +24,14 @@
     a{display:inline-flex;align-items:center;min-height:44px;color:#cbb7be;text-underline-offset:.28em}
     a:hover,a:focus-visible{color:#fff1cf}
     a:focus-visible{outline:2px solid #eaba80;outline-offset:5px;border-radius:2px}
+
+    main{width:min(100%,49rem)}
+    .memories{margin:2rem 0 1.8rem;padding-top:1.1rem;border-top:1px solid #574041}
+    .memories h2{font:normal 1.25rem Georgia,serif;color:#eddbc6;margin:0 0 1rem}
+    .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+    figure{margin:0;align-self:center}
+    figure img{width:100%;height:auto;display:block;border-radius:.65rem}
+    @media(max-width:410px){.photos{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -36,7 +44,19 @@
     <h1>Patrik Östlund</h1>
     <p class="tribute">For the games, the scares, and all the laughs in between.</p>
     <p class="quiet">Miss you, my friend.</p>
+<section class="memories" aria-labelledby="remembering"><h2 id="remembering">Remembering Patrik</h2><div class="photos">
+<figure><img src="./photos/portrait.webp" width="630" height="840" alt="Patrik wearing headphones" loading="lazy" decoding="async"></figure>
+<figure><img src="./photos/fist-bump.webp" width="630" height="840" alt="Patrik holding a fist toward the camera" loading="lazy" decoding="async"></figure>
+<figure><img src="./photos/toast.webp" width="630" height="840" alt="Patrik raising a glass" loading="lazy" decoding="async"></figure>
+<figure><img src="./photos/glass.webp" width="829" height="840" alt="A hand holding a glass at the computer" loading="lazy" decoding="async"></figure>
+</div></section>
+<section class="memories" aria-labelledby="his-dog"><h2 id="his-dog">With his dog</h2><div class="photos">
+<figure><img src="./photos/together.webp" width="630" height="840" alt="Patrik leaning into the frame beside his dog" loading="lazy" decoding="async"></figure>
+<figure><img src="./photos/side-by-side.webp" width="840" height="630" alt="Patrik sitting next to his dog" loading="lazy" decoding="async"></figure>
+<figure><img src="./photos/resting.webp" width="840" height="630" alt="Patrik’s dog resting on a blanket" loading="lazy" decoding="async"></figure>
+</div></section>
     <a href="/">Back to Omnivareth</a>
   </main>
 </body>
 </html>
+
