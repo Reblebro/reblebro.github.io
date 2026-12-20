@@ -28,8 +28,22 @@
     main{width:min(100%,49rem)}
     .memories{margin:2rem 0 1.8rem;padding-top:1.1rem;border-top:1px solid #574041}
     .memories h2{font:normal 1.25rem Georgia,serif;color:#eddbc6;margin:0 0 1rem}
-    .remembered-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:1rem auto 1.5rem}
-    .remembered-nav a{padding:.25rem .85rem;border:1px solid #725052;border-radius:100vw;background:#211720;color:#f1dbca}
+    .remembered-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1.2rem auto 1.4rem;max-width:33rem}
+    .remembered-nav a{display:flex;flex-direction:column;justify-content:center;gap:.24rem;padding:.7rem .5rem;min-height:66px;
+      border:1px solid #846169;border-radius:.75rem;background:#211720;color:#fff1e3;text-decoration:none;line-height:1.15}
+    .remembered-nav a:first-child{border-color:#b7747d;background:#402129}
+    .remembered-nav a:hover,.remembered-nav a:focus-visible{background:#50323e}
+    .remembered-nav strong{font:normal clamp(1.03rem,4vw,1.4rem) Georgia,serif}
+    .remembered-nav small{font-size:.75rem;color:#edcad2}
+    .friend:target{outline:2px solid #c38e9c;outline-offset:4px}
+    .cancer-support{margin-top:1.25rem;border:1px solid #836ba0;border-radius:.8rem;background:#211a30;padding:1rem;text-align:left}
+    .cancer-intro{display:flex;align-items:center;gap:.75rem}
+    .cancer-ribbon{flex:0 0 2.7rem;width:2.7rem;height:3.1rem}
+    .cancer-support h3{color:#f6ebff;margin:0}
+    .cancer-support p{margin:.5rem 0;color:#e2d8ed}
+    .cancer-links{display:flex;flex-wrap:wrap;gap:0 .9rem}
+    .friend--red .cancer-links a{color:#e9d3ff}
+    .cancer-links .cancer-call{padding:0 .62rem;border:1px solid #ab91c8;border-radius:.5rem;background:#342249;text-decoration:none;font-weight:650}
     .friend{padding:clamp(1rem,4vw,1.65rem);border:1px solid #574041;border-radius:.9rem;margin:0 0 1.4rem;
       background:linear-gradient(155deg,#271b23,#1a141c);scroll-margin-top:1rem}
     .friend--red{border-color:#8a454d;background:linear-gradient(145deg,#3b1f29,#21151e)}
@@ -101,7 +115,8 @@
     <h1>A quiet light</h1>
     <p class="tribute">For the friends I miss and the memories I get to keep.</p>
     <nav class="remembered-nav" aria-label="Friends remembered">
-      <a href="#patrik">Patrik Östlund</a><a href="#mandy">Mandy · Lady in Red</a>
+      <a href="#mandy"><strong>Mandy</strong><small>Lady in Red</small></a>
+      <a href="#patrik"><strong>Patrik Östlund</strong><small>Photos and memories</small></a>
     </nav>
     </header>
     <section class="support" aria-labelledby="get-support">
@@ -132,7 +147,7 @@
       <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
     </section>
     <div class="memorial-collection">
-    <article id="mandy" class="friend friend--red" aria-labelledby="mandy-name">
+    <article id="mandy" tabindex="-1" class="friend friend--red" aria-labelledby="mandy-name">
       <p class="eyebrow">Lady in Red</p>
       <h2 id="mandy-name">Mandy</h2>
       <p class="quiet">In memory of my friend Mandy, who died of cancer.</p>
@@ -143,8 +158,27 @@
         <figure><img src="./photos/mandy-3.webp" width="885" height="1180" alt="A playful close-up selfie of Mandy and a child" loading="lazy" decoding="async"></figure>
         <figure><img src="./photos/mandy-4.webp" width="885" height="1180" alt="Mandy and a child laughing and showing their blue tongues" loading="lazy" decoding="async"></figure>
       </div>
+      <section class="cancer-support" id="cancer-support" aria-labelledby="cancer-heading">
+        <div class="cancer-intro">
+          <svg class="cancer-ribbon" viewBox="0 0 54 64" role="img" aria-labelledby="cancer-ribbon-title">
+            <title id="cancer-ribbon-title">Lavender ribbon for all cancers</title>
+            <path d="M16 21C11 12 17 5 27 5c10 0 16 7 11 16l-6-5c2-4-1-6-5-6s-7 2-5 6z" fill="#b697e1"/>
+            <path d="M37 10c4 4 5 9 1 15L16 58l-9-5 22-33c3-5 4-9 2-14 2 1 4 2 6 4z" fill="#c9a9f0"/>
+            <path d="M17 10c-4 4-5 9-1 15l22 33 9-5-22-33c-3-5-4-9-2-14-2 1-4 2-6 4z" fill="#ead5ff"/>
+          </svg>
+          <h3 id="cancer-heading">Cancer support &amp; remembrance</h3>
+        </div>
+        <p>For anyone living with cancer, caring for someone, or missing someone they love.</p>
+        <p><strong>American Cancer Society (U.S.)</strong> · Cancer information and support, 24/7.</p>
+        <div class="cancer-links">
+          <a class="cancer-call" href="tel:+18002272345">Call 1-800-227-2345</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/online-help.html">Online help</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/what-we-do/providing-support.html">Support for patients and caregivers</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/cancer/end-of-life-care/grief-and-loss.html">Grief and loss resources</a>
+        </div>
+      </section>
     </article>
-    <article id="patrik" class="friend" aria-labelledby="patrik-name">
+    <article id="patrik" tabindex="-1" class="friend" aria-labelledby="patrik-name">
       <p class="eyebrow">In memory of</p>
       <h2 id="patrik-name">Patrik Östlund</h2>
       <p class="quiet">For the games, the scares, and all the laughs in between. Miss you, my friend.</p>
