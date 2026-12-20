@@ -59,10 +59,28 @@
     .support-more{display:flex;flex-wrap:wrap;gap:0 .8rem;margin:.24rem 0}
     .support-more a{color:#c3f0e8}
     .support .support-note{color:#d9c8dd;font-size:.9rem;margin-bottom:0}
+    /* Keep the original stacked memorial on phones and narrow windows. */
+    @media(min-width:72rem){
+      body{align-items:start;padding:2.5rem clamp(1rem,3vw,3rem)}
+      main{position:relative;isolation:isolate;width:min(100%,75rem);display:grid;
+        grid-template-columns:minmax(19rem,24rem) minmax(0,49rem);
+        grid-template-areas:"support tribute" "support memories";
+        grid-template-rows:auto 1fr;gap:0 clamp(1.25rem,3vw,2.25rem);align-items:start;
+        padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+      main::before{content:"";grid-column:2;grid-row:1 / span 2;align-self:stretch;
+        pointer-events:none;z-index:-1;border:1px solid #574041;border-radius:1.25rem;
+        background:linear-gradient(155deg,#1c141c,#110f17);box-shadow:0 1.5rem 4rem #08070a99}
+      .memorial-intro{grid-area:tribute;padding:clamp(2rem,4vw,3.65rem) clamp(1.25rem,4vw,3.25rem) 0}
+      .memorial-collection{grid-area:memories;min-width:0;padding:0 clamp(1.25rem,4vw,3.25rem) 2.5rem}
+      .memorial-collection .memories:first-child{margin-top:.35rem}
+      .support{grid-area:support;width:100%;max-width:none;margin:0;box-shadow:0 1rem 2.5rem #08070a66}
+      .support h2{font-size:clamp(1.42rem,1.85vw,1.82rem)}
+    }
   </style>
 </head>
 <body>
   <main>
+    <header class="memorial-intro">
     <svg class="candle" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
       <path d="M24 4c-1 4-6 7-6 12a6 6 0 1 0 12 0c0-5-4-9-6-12Z"/>
       <path d="M24 22v5m-7 2h14v14H17zM11 43h26"/>
@@ -71,6 +89,7 @@
     <h1>Patrik Östlund</h1>
     <p class="tribute">For the games, the scares, and all the laughs in between.</p>
     <p class="quiet">Miss you, my friend.</p>
+    </header>
     <section class="support" aria-labelledby="get-support">
       <div class="support-intro">
         <img class="support-ribbon" src="./awareness-ribbon.webp" width="430" height="573" alt="Purple and teal awareness ribbon" decoding="async">
@@ -98,6 +117,7 @@
       </div>
       <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
     </section>
+    <div class="memorial-collection">
 <section class="memories" aria-labelledby="remembering"><h2 id="remembering">Remembering Patrik</h2><div class="photos">
 <figure><img src="./photos/portrait.webp" width="630" height="840" alt="Patrik wearing headphones" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/fist-bump.webp" width="630" height="840" alt="Patrik holding a fist toward the camera" loading="lazy" decoding="async"></figure>
@@ -129,6 +149,7 @@
       <a rel="noreferrer nofollow" href="https://minnessidor.fonus.se/memorial_page/memorial_page_personal_info.php?order_id=4402738&amp;set_site_id=2&amp;cat=home&amp;sign=74f277a215e682bc171af37fd7d56d1e/">Visit Patrik’s memorial on Fonus</a>
     </section>
     <a href="/">Back to Omnivareth</a>
+    </div>
   </main>
 </body>
 </html>
