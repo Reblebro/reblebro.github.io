@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0d0b12">
-  <title>A quiet light · Patrik Östlund</title>
+  <title>A quiet light · In memory of friends</title>
   <style>
     :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d0b12;color:#f5ecdc}
     *{box-sizing:border-box}
@@ -28,6 +28,16 @@
     main{width:min(100%,49rem)}
     .memories{margin:2rem 0 1.8rem;padding-top:1.1rem;border-top:1px solid #574041}
     .memories h2{font:normal 1.25rem Georgia,serif;color:#eddbc6;margin:0 0 1rem}
+    .remembered-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:1rem auto 1.5rem}
+    .remembered-nav a{padding:.25rem .85rem;border:1px solid #725052;border-radius:100vw;background:#211720;color:#f1dbca}
+    .friend{padding:clamp(1rem,4vw,1.65rem);border:1px solid #574041;border-radius:.9rem;margin:0 0 1.4rem;
+      background:linear-gradient(155deg,#271b23,#1a141c);scroll-margin-top:1rem}
+    .friend--red{border-color:#8a454d;background:linear-gradient(145deg,#3b1f29,#21151e)}
+    .friend .eyebrow{margin:0 0 .48rem}
+    .friend--red .eyebrow,.friend--red a{color:#f0bdbf}
+    .friend h2{font:normal clamp(1.65rem,6vw,2.5rem)/1.12 Georgia,serif;margin:0 0 .65rem;color:#fff0df}
+    .friend h3{font:normal 1.25rem Georgia,serif;color:#eddbc6;margin:0 0 1rem}
+    .friend .quiet{margin:.45rem 0 .2rem}
     .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
     figure{margin:0;align-self:center}
     figure img{width:100%;height:auto;display:block;border-radius:.65rem}
@@ -85,10 +95,12 @@
       <path d="M24 4c-1 4-6 7-6 12a6 6 0 1 0 12 0c0-5-4-9-6-12Z"/>
       <path d="M24 22v5m-7 2h14v14H17zM11 43h26"/>
     </svg>
-    <p class="eyebrow">In memory of</p>
-    <h1>Patrik Östlund</h1>
-    <p class="tribute">For the games, the scares, and all the laughs in between.</p>
-    <p class="quiet">Miss you, my friend.</p>
+    <p class="eyebrow">In memory of friends</p>
+    <h1>A quiet light</h1>
+    <p class="tribute">For the friends I miss and the memories I get to keep.</p>
+    <nav class="remembered-nav" aria-label="Friends remembered">
+      <a href="#patrik">Patrik Östlund</a><a href="#mandy">Mandy · Lady in Red</a>
+    </nav>
     </header>
     <section class="support" aria-labelledby="get-support">
       <div class="support-intro">
@@ -118,36 +130,47 @@
       <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
     </section>
     <div class="memorial-collection">
-<section class="memories" aria-labelledby="remembering"><h2 id="remembering">Remembering Patrik</h2><div class="photos">
+    <article id="mandy" class="friend friend--red" aria-labelledby="mandy-name">
+      <p class="eyebrow">Lady in Red</p>
+      <h2 id="mandy-name">Mandy</h2>
+      <p class="quiet">In memory of my friend Mandy, who died of cancer.</p>
+      <a rel="noreferrer nofollow" href="https://gofund.me/f5ea9a1ea">Mandy’s GoFundMe</a>
+    </article>
+    <article id="patrik" class="friend" aria-labelledby="patrik-name">
+      <p class="eyebrow">In memory of</p>
+      <h2 id="patrik-name">Patrik Östlund</h2>
+      <p class="quiet">For the games, the scares, and all the laughs in between. Miss you, my friend.</p>
+<section class="memories" aria-labelledby="remembering"><h3 id="remembering">Remembering Patrik</h3><div class="photos">
 <figure><img src="./photos/portrait.webp" width="630" height="840" alt="Patrik wearing headphones" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/fist-bump.webp" width="630" height="840" alt="Patrik holding a fist toward the camera" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/toast.webp" width="630" height="840" alt="Patrik raising a glass" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/glass.webp" width="829" height="840" alt="A hand holding a glass at the computer" loading="lazy" decoding="async"></figure>
 <figure style="grid-column:1/-1;justify-self:center;width:min(100%,404px)"><img src="./photos/broken-phone.webp" width="404" height="227" alt="Patrik wearing headphones and holding up a phone with a shattered screen" loading="lazy" decoding="async"></figure>
 </div></section>
-<section class="memories" aria-labelledby="his-dog"><h2 id="his-dog">With his dog</h2><div class="photos">
+<section class="memories" aria-labelledby="his-dog"><h3 id="his-dog">With his dog</h3><div class="photos">
 <figure><img src="./photos/together.webp" width="630" height="840" alt="Patrik leaning into the frame beside his dog" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/side-by-side.webp" width="840" height="630" alt="Patrik sitting next to his dog" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/resting.webp" width="840" height="630" alt="Patrik’s dog resting on a blanket" loading="lazy" decoding="async"></figure>
 </div></section>
     <section class="memories" aria-labelledby="playing-together">
-      <h2 id="playing-together">Playing together</h2>
+      <h3 id="playing-together">Playing together</h3>
       <ul class="recordings">
         <li><a rel="noreferrer nofollow" href="https://www.youtube.com/watch?v=kYx6PX278XQ&amp;t=162s"><span>Phasmophobia #1</span><small>YouTube · 2:42</small></a></li>
         <li><a rel="noreferrer nofollow" href="https://www.youtube.com/watch?v=j1ZAaE_zRiA"><span>We playin Garry’s Mod? XD</span><small>YouTube</small></a></li>
       </ul>
     </section>
     <section class="memories" aria-labelledby="music-and-games">
-      <h2 id="music-and-games">Music and games</h2>
+      <h3 id="music-and-games">Music and games</h3>
       <ul class="recordings">
         <li><a rel="noreferrer nofollow" href="https://open.spotify.com/user/1120411730"><span>Patrik on Spotify</span><small>Spotify</small></a></li>
         <li><a rel="noreferrer nofollow" href="https://steamcommunity.com/profiles/76561197982830813/"><span>Patrik on Steam</span><small>Steam</small></a></li>
       </ul>
     </section>
     <section class="memories" aria-labelledby="family-memorial">
-      <h2 id="family-memorial">His family’s memorial</h2>
+      <h3 id="family-memorial">His family’s memorial</h3>
       <a rel="noreferrer nofollow" href="https://minnessidor.fonus.se/memorial_page/memorial_page_personal_info.php?order_id=4402738&amp;set_site_id=2&amp;cat=home&amp;sign=74f277a215e682bc171af37fd7d56d1e/">Visit Patrik’s memorial on Fonus</a>
     </section>
+    </article>
     <a href="/">Back to Omnivareth</a>
     </div>
   </main>
