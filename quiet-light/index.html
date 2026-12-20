@@ -36,6 +36,29 @@
     .recordings a{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem .8rem;
       border:1px solid #574041;border-radius:.6rem;background:#251b23}
     .recordings small{font-size:.78rem;color:#e4c6a0;text-decoration:none}
+    /* Support is visible before the galleries and usable without scripts. */
+    .support{max-width:36rem;margin:1.35rem auto 0;padding:clamp(.9rem,3vw,1.35rem);text-align:left;
+      border:1px solid #5e7579;border-radius:1rem;background:
+        radial-gradient(ellipse at 100% 0,#17414488,transparent 68%),
+        radial-gradient(ellipse at 0 12%,#472c5988,transparent 65%),#18151f}
+    .support-intro{display:grid;grid-template-columns:clamp(2.6rem,10vw,4rem) minmax(0,1fr);align-items:center;gap:.8rem}
+    .support-ribbon{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 7px #090a1177)}
+    .support-kicker{display:block;margin:0 0 .18rem;color:#9ce4dc;letter-spacing:.09em;text-transform:uppercase;font-size:.75rem;font-weight:650}
+    .support h2{margin:0;color:#fff1ee;font:normal clamp(1.38rem,5vw,2rem)/1.13 Georgia,serif;scroll-margin-block-start:1.5rem}
+    .support p{margin:.5rem 0;color:#e4d9e1;line-height:1.55}
+    .support-local{display:grid;gap:.65rem;margin:.85rem 0}
+    .support-panel{padding:.7rem .78rem;border:1px solid #657177;border-radius:.72rem;background:#0f161a78}
+    .support-panel h3{margin:0;color:#f5edea;font-size:1.02rem}
+    .support-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 .18rem}
+    .support-actions a{justify-content:center;padding:.32rem .64rem;border:1px solid #79b4af;border-radius:.52rem;
+      text-align:center;background:#1a4241;color:#e7fffa;font-weight:700;text-decoration:none}
+    .support-actions a:hover,.support-actions a:focus-visible{background:#275753;color:#fff}
+    .support-emergency{padding:.62rem .75rem;border-left:3px solid #d9adcc;border-radius:.15rem;
+      background:#352334;color:#fff0fa}
+    .support .support-emergency p{margin:0}
+    .support-more{display:flex;flex-wrap:wrap;gap:0 .8rem;margin:.24rem 0}
+    .support-more a{color:#c3f0e8}
+    .support .support-note{color:#d9c8dd;font-size:.9rem;margin-bottom:0}
   </style>
 </head>
 <body>
@@ -48,6 +71,33 @@
     <h1>Patrik Östlund</h1>
     <p class="tribute">For the games, the scares, and all the laughs in between.</p>
     <p class="quiet">Miss you, my friend.</p>
+    <section class="support" aria-labelledby="get-support">
+      <div class="support-intro">
+        <img class="support-ribbon" src="./awareness-ribbon.webp" width="430" height="573" alt="Purple and teal awareness ribbon" decoding="async">
+        <div><span class="support-kicker">Suicide prevention and crisis support</span>
+        <h2 id="get-support">You don’t have to get through this alone</h2></div>
+      </div>
+      <p>If you’re thinking about suicide, struggling, or worried about someone, it’s okay to reach out now. You don’t need to know what to say to start.</p>
+      <div class="support-local">
+        <div class="support-panel">
+          <h3>United States · 988 Suicide &amp; Crisis Lifeline</h3>
+          <p>Free, confidential support, 24 hours a day.</p>
+          <div class="support-actions"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a><a rel="noreferrer nofollow" href="https://988lifeline.org/chat/">Chat online</a></div>
+          <div class="support-more"><a rel="noreferrer nofollow" href="https://988lifeline.org/get-help/">Visit the 988 Lifeline website</a></div>
+        </div>
+        <div class="support-emergency"><p><strong>In immediate danger, or if someone has already been hurt:</strong> call your local emergency number now. In the U.S., call <a href="tel:911">911</a>; in Sweden, call <a href="tel:112">112</a>.</p></div>
+        <div class="support-panel" lang="sv">
+          <h3>Sverige · Minds Självmordslinjen</h3>
+          <p>Stöd för dig som har självmordstankar eller är orolig för någon.</p>
+          <div class="support-actions"><a href="tel:90101">Ring 90101</a><a rel="noreferrer nofollow" href="https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/chatt/">Chatta med Mind</a></div>
+        </div>
+      </div>
+      <div class="support-more">
+        <a rel="noreferrer nofollow" href="https://findahelpline.com/">Elsewhere? Find a helpline in your country</a>
+        <a rel="noreferrer nofollow" href="https://988lifeline.org/help-someone-else/">Worried about someone? How to help</a>
+      </div>
+      <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
+    </section>
 <section class="memories" aria-labelledby="remembering"><h2 id="remembering">Remembering Patrik</h2><div class="photos">
 <figure><img src="./photos/portrait.webp" width="630" height="840" alt="Patrik wearing headphones" loading="lazy" decoding="async"></figure>
 <figure><img src="./photos/fist-bump.webp" width="630" height="840" alt="Patrik holding a fist toward the camera" loading="lazy" decoding="async"></figure>
