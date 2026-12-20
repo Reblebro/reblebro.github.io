@@ -31,7 +31,7 @@
     .remembered-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1.2rem auto 1.4rem;max-width:33rem}
     .remembered-nav a{display:flex;flex-direction:column;justify-content:center;gap:.24rem;padding:.7rem .5rem;min-height:66px;
       border:1px solid #846169;border-radius:.75rem;background:#211720;color:#fff1e3;text-decoration:none;line-height:1.15}
-    .remembered-nav a:first-child{border-color:#b7747d;background:#402129}
+    .remembered-nav a[href="#mandy"]{border-color:#b7747d;background:#402129}
     .remembered-nav a:hover,.remembered-nav a:focus-visible{background:#50323e}
     .remembered-nav strong{font:normal clamp(1.03rem,4vw,1.4rem) Georgia,serif}
     .remembered-nav small{font-size:.75rem;color:#edcad2}
@@ -115,8 +115,8 @@
     <h1>A quiet light</h1>
     <p class="tribute">For the friends I miss and the memories I get to keep.</p>
     <nav class="remembered-nav" aria-label="Friends remembered">
-      <a href="#mandy"><strong>Mandy</strong><small>Lady in Red</small></a>
       <a href="#patrik"><strong>Patrik Östlund</strong><small>Photos and memories</small></a>
+      <a href="#mandy"><strong>Mandy</strong><small>Lady in Red</small></a>
     </nav>
     </header>
     <section class="support" aria-labelledby="get-support">
@@ -147,37 +147,6 @@
       <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
     </section>
     <div class="memorial-collection">
-    <article id="mandy" tabindex="-1" class="friend friend--red" aria-labelledby="mandy-name">
-      <p class="eyebrow">Lady in Red</p>
-      <h2 id="mandy-name">Mandy</h2>
-      <p class="quiet">In memory of my friend Mandy, who died of cancer.</p>
-      <a rel="noreferrer nofollow" href="https://gofund.me/f5ea9a1ea">Mandy’s GoFundMe</a>
-      <div class="photos mandy-photos" aria-label="Photos remembering Mandy">
-        <figure><img src="./photos/mandy-1.webp" width="885" height="1180" alt="Hikers crossing a fallen log in a green forest" loading="lazy" decoding="async"></figure>
-        <figure><img src="./photos/mandy-2.webp" width="885" height="1180" alt="Mandy in a red hoodie, making a face at the camera" loading="lazy" decoding="async"></figure>
-        <figure><img src="./photos/mandy-3.webp" width="885" height="1180" alt="A playful close-up selfie of Mandy and a child" loading="lazy" decoding="async"></figure>
-        <figure><img src="./photos/mandy-4.webp" width="885" height="1180" alt="Mandy and a child laughing and showing their blue tongues" loading="lazy" decoding="async"></figure>
-      </div>
-      <section class="cancer-support" id="cancer-support" aria-labelledby="cancer-heading">
-        <div class="cancer-intro">
-          <svg class="cancer-ribbon" viewBox="0 0 54 64" role="img" aria-labelledby="cancer-ribbon-title">
-            <title id="cancer-ribbon-title">Lavender ribbon for all cancers</title>
-            <path d="M16 21C11 12 17 5 27 5c10 0 16 7 11 16l-6-5c2-4-1-6-5-6s-7 2-5 6z" fill="#b697e1"/>
-            <path d="M37 10c4 4 5 9 1 15L16 58l-9-5 22-33c3-5 4-9 2-14 2 1 4 2 6 4z" fill="#c9a9f0"/>
-            <path d="M17 10c-4 4-5 9-1 15l22 33 9-5-22-33c-3-5-4-9-2-14-2 1-4 2-6 4z" fill="#ead5ff"/>
-          </svg>
-          <h3 id="cancer-heading">Cancer support &amp; remembrance</h3>
-        </div>
-        <p>For anyone living with cancer, caring for someone, or missing someone they love.</p>
-        <p><strong>American Cancer Society (U.S.)</strong> · Cancer information and support, 24/7.</p>
-        <div class="cancer-links">
-          <a class="cancer-call" href="tel:+18002272345">Call 1-800-227-2345</a>
-          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/online-help.html">Online help</a>
-          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/what-we-do/providing-support.html">Support for patients and caregivers</a>
-          <a rel="noreferrer nofollow" href="https://www.cancer.org/cancer/end-of-life-care/grief-and-loss.html">Grief and loss resources</a>
-        </div>
-      </section>
-    </article>
     <article id="patrik" tabindex="-1" class="friend" aria-labelledby="patrik-name">
       <p class="eyebrow">In memory of</p>
       <h2 id="patrik-name">Patrik Östlund</h2>
@@ -212,6 +181,37 @@
       <h3 id="family-memorial">His family’s memorial</h3>
       <a rel="noreferrer nofollow" href="https://minnessidor.fonus.se/memorial_page/memorial_page_personal_info.php?order_id=4402738&amp;set_site_id=2&amp;cat=home&amp;sign=74f277a215e682bc171af37fd7d56d1e/">Visit Patrik’s memorial on Fonus</a>
     </section>
+    </article>
+    <article id="mandy" tabindex="-1" class="friend friend--red" aria-labelledby="mandy-name">
+      <p class="eyebrow">Lady in Red</p>
+      <h2 id="mandy-name">Mandy</h2>
+      <p class="quiet">In memory of my friend Mandy, who died of cancer.</p>
+      <a rel="noreferrer nofollow" href="https://gofund.me/f5ea9a1ea">Mandy’s GoFundMe</a>
+      <div class="photos mandy-photos" aria-label="Photos remembering Mandy">
+        <figure><img src="./photos/mandy-1.webp" width="885" height="1180" alt="Hikers crossing a fallen log in a green forest" loading="lazy" decoding="async"></figure>
+        <figure><img src="./photos/mandy-2.webp" width="885" height="1180" alt="Mandy in a red hoodie, making a face at the camera" loading="lazy" decoding="async"></figure>
+        <figure><img src="./photos/mandy-3.webp" width="885" height="1180" alt="A playful close-up selfie of Mandy and a child" loading="lazy" decoding="async"></figure>
+        <figure><img src="./photos/mandy-4.webp" width="885" height="1180" alt="Mandy and a child laughing and showing their blue tongues" loading="lazy" decoding="async"></figure>
+      </div>
+      <section class="cancer-support" id="cancer-support" aria-labelledby="cancer-heading">
+        <div class="cancer-intro">
+          <svg class="cancer-ribbon" viewBox="0 0 54 64" role="img" aria-labelledby="cancer-ribbon-title">
+            <title id="cancer-ribbon-title">Lavender ribbon for all cancers</title>
+            <path d="M16 21C11 12 17 5 27 5c10 0 16 7 11 16l-6-5c2-4-1-6-5-6s-7 2-5 6z" fill="#b697e1"/>
+            <path d="M37 10c4 4 5 9 1 15L16 58l-9-5 22-33c3-5 4-9 2-14 2 1 4 2 6 4z" fill="#c9a9f0"/>
+            <path d="M17 10c-4 4-5 9-1 15l22 33 9-5-22-33c-3-5-4-9-2-14-2 1-4 2-6 4z" fill="#ead5ff"/>
+          </svg>
+          <h3 id="cancer-heading">Cancer support &amp; remembrance</h3>
+        </div>
+        <p>For anyone living with cancer, caring for someone, or missing someone they love.</p>
+        <p><strong>American Cancer Society (U.S.)</strong> · Cancer information and support, 24/7.</p>
+        <div class="cancer-links">
+          <a class="cancer-call" href="tel:+18002272345">Call 1-800-227-2345</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/online-help.html">Online help</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/about-us/what-we-do/providing-support.html">Support for patients and caregivers</a>
+          <a rel="noreferrer nofollow" href="https://www.cancer.org/cancer/end-of-life-care/grief-and-loss.html">Grief and loss resources</a>
+        </div>
+      </section>
     </article>
     <a href="/">Back to Omnivareth</a>
     </div>
