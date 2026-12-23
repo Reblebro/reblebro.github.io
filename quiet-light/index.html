@@ -102,6 +102,19 @@
       .support{grid-area:support;width:100%;max-width:none;margin:0;box-shadow:0 1rem 2.5rem #08070a66}
       .support h2{font-size:clamp(1.42rem,1.85vw,1.82rem)}
     }
+    .reflection{margin:1.35rem auto 0;max-width:36rem;padding:1.5rem;border:1px solid #745a4a;border-radius:1rem;background:radial-gradient(ellipse at 50% 0,#48302688,transparent 80%),#1c151d;text-align:center}
+    .reflection blockquote{margin:0;font:normal 1.15rem/1.75 Georgia,serif}
+    .reflection p{color:#eddbc6;margin:0 0 1rem}
+    .reflection p:last-child{margin:0}
+    @media(min-width:90rem){
+      main{width:min(100%,105rem);grid-template-columns:minmax(17rem,24rem) minmax(0,49rem) minmax(17rem,24rem);grid-template-areas:"support tribute reflection" "support memories reflection"}
+      .reflection{grid-area:reflection;width:100%;max-width:none;margin:0}
+    }
+    @media(min-width:72rem) and (max-width:89.999rem){
+      main{grid-template-areas:"support tribute" "support reflection" "support memories";grid-template-rows:auto auto 1fr}
+      main::before{grid-row:1 / span 3}
+      .reflection{grid-area:reflection;margin:0 1.25rem 1.25rem;max-width:none}
+    }
   </style>
 </head>
 <body>
@@ -146,6 +159,12 @@
       </div>
       <p class="support-note">If reaching out feels hard, you can send someone you trust: “I’m having a hard time and I don’t want to be alone right now. Can you call me or come sit with me?”</p>
     </section>
+    <aside class="reflection" aria-label="A reflection on friendship">
+      <blockquote>
+        <p>Sometimes a good thing comes to an end, and a friendship fades in the present—but that doesn't erase what it was.</p>
+        <p>Those memories still exist back then. If you shift your perspective to that moment in time, all the laughter and good times are still happening—and in that place, you'll always be best friends. 💛✨</p>
+      </blockquote>
+    </aside>
     <div class="memorial-collection">
     <article id="patrik" tabindex="-1" class="friend" aria-labelledby="patrik-name">
       <p class="eyebrow">In memory of</p>
